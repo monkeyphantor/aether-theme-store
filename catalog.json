@@ -439,6 +439,24 @@
       "added_at": "2026-11-10"
     },
     {
+      "id": "mark12",
+      "name": "Mark12",
+      "type": "light",
+      "bg": "#eceff3",
+      "card_bg": "#e4e6e7",
+      "text": "#5e5e7d",
+      "accent": "#ff7a14",
+      "description": "Ready for Lift-Off!",
+      "author": "Aether Community",
+      "source": "GitHub · aether-theme-store",
+      "tags": [
+        "light",
+        "custom"
+      ],
+      "popularity": 300,
+      "added_at": "2026-11-30"
+    },
+    {
       "id": "matcha-zen",
       "name": "Matcha Zen",
       "type": "light",
