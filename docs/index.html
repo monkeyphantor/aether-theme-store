@@ -4,53 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aether Administration — Community Theme Store</title>
+<link rel="icon" type="image/svg+xml" href="./aether-symbol.svg">
+<script src="./aether-theme.js"></script>
 <style>
   :root {
-    --bg: #111322;
-    --surface: #1a1d34;
-    --border: rgba(139, 92, 246, 0.28);
-    --text: #e6ebff;
-    --muted: #9aa5ce;
-    --accent: #8b5cf6;
-    --accent-2: #38bdf8;
+    --ui-bg: #1e1e2e;
+    --ui-surface: #181825;
+    --ui-surface-2: #242438;
+    --ui-input-bg: #141422;
+    --ui-border: rgba(203, 166, 247, 0.30);
+    --ui-border-subtle: rgba(205, 214, 244, 0.13);
+    --ui-text: #cdd6f4;
+    --ui-muted: #939bb8;
+    --ui-accent: #cba6f7;
+    --ui-accent-rgb: 203, 166, 247;
+    --ui-accent-contrast: #0f172a;
+    --ui-glow: rgba(203, 166, 247, 0.20);
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.16), transparent 45%), var(--bg);
-    color: var(--text);
+    background:
+      radial-gradient(circle at 85% 0%, var(--ui-glow), transparent 46%),
+      radial-gradient(circle at 10% 100%, rgba(var(--ui-accent-rgb), 0.10), transparent 40%),
+      var(--ui-bg);
+    color: var(--ui-text);
     min-height: 100vh;
-    padding: 36px 20px 64px;
+    padding: 32px 20px 64px;
+    transition: background-color 0.22s ease, color 0.22s ease;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
   header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
   }
-  h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
-  .sub { margin: 0; color: var(--muted); font-size: 14px; }
-  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(var(--ui-accent-rgb), 0.24), var(--ui-surface));
+    border: 1px solid var(--ui-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(var(--ui-accent-rgb), 0.16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--ui-accent);
+  }
+  .brand-logo svg { width: 32px; height: 32px; display: block; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; line-height: 1.15; }
+  .sub { margin: 0; color: var(--ui-muted); font-size: 13.5px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .theme-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border-subtle);
+    color: var(--ui-muted);
+  }
+  .theme-pill-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: var(--ui-accent);
+    box-shadow: 0 0 8px rgba(var(--ui-accent-rgb), 0.7);
+  }
+  .theme-pill strong { color: var(--ui-text); }
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
+    justify-content: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 16px;
     border-radius: 10px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     text-decoration: none;
-    border: 1px solid var(--border);
-    color: var(--text);
-    background: var(--surface);
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    background: var(--ui-surface);
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
-  .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
-  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn:hover { transform: translateY(-1px); border-color: var(--ui-accent); box-shadow: 0 6px 18px rgba(var(--ui-accent-rgb), 0.18); }
+  .btn-primary {
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: var(--ui-accent-contrast);
+  }
   .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -59,92 +116,171 @@
     gap: 12px;
     margin-bottom: 20px;
     padding: 10px 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 14px;
   }
   .search-input {
-    flex: 1 1 220px;
-    min-width: 180px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font-size: 14px;
+    flex: 1 1 240px;
+    min-width: 190px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid var(--ui-border-subtle);
+    background: var(--ui-input-bg);
+    color: var(--ui-text);
+    font-size: 13.5px;
+    outline: none;
   }
+  .search-input:focus { border-color: var(--ui-accent); }
+  .filter-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .sort-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .sort-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+  .sort-label { font-size: 12px; font-weight: 600; color: var(--ui-muted); margin-right: 2px; }
   .sort-btn {
     padding: 6px 12px;
     border-radius: 999px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--ui-border-subtle);
     background: transparent;
-    color: var(--muted);
+    color: var(--ui-muted);
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
-  .sort-btn:hover { color: var(--text); border-color: var(--accent); }
-  .sort-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .sort-btn:hover { color: var(--ui-text); border-color: var(--ui-accent); }
+  .sort-btn.is-active {
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: var(--ui-accent-contrast);
+  }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
     gap: 16px;
   }
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border-subtle);
+    border-radius: 15px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    cursor: pointer;
   }
-  .bar { display: flex; height: 42px; }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--ui-accent);
+    box-shadow: 0 10px 26px rgba(var(--ui-accent-rgb), 0.16);
+  }
+  .card.is-active-ui {
+    border-color: var(--ui-accent);
+    box-shadow: 0 0 0 1px var(--ui-accent), 0 12px 28px rgba(var(--ui-accent-rgb), 0.22);
+  }
+  .bar { display: flex; height: 44px; }
   .bar span { flex: 1; }
-  .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .body { padding: 14px 16px 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .name { font-weight: 700; font-size: 15px; }
   .pill {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     text-transform: uppercase;
-    padding: 2px 8px;
+    letter-spacing: 0.03em;
+    padding: 3px 8px;
     border-radius: 999px;
-    background: rgba(139, 92, 246, 0.18);
-    color: #c4b5fd;
+    background: rgba(var(--ui-accent-rgb), 0.16);
+    color: var(--ui-accent);
+    border: 1px solid rgba(var(--ui-accent-rgb), 0.28);
   }
-  .pill.light { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
-  .pill.adaptive { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; }
-  .desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; flex: 1; }
-  .meta { font-size: 12px; color: var(--muted); opacity: 0.85; display: flex; justify-content: space-between; gap: 8px; }
+  .desc { margin: 0; font-size: 13px; color: var(--ui-muted); line-height: 1.45; flex: 1; }
+  .tags-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag-chip {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--ui-surface-2);
+    border: 1px solid var(--ui-border-subtle);
+    color: var(--ui-muted);
+  }
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ui-border-subtle);
+  }
+  .meta { font-size: 12px; color: var(--ui-muted); opacity: 0.9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .card-btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--ui-border-subtle);
+    background: var(--ui-surface-2);
+    color: var(--ui-text);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+  }
+  .card-btn:hover { border-color: var(--ui-accent); }
+  .card-btn.is-active {
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: var(--ui-accent-contrast);
+  }
 </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <h1>Aether Community Theme Store</h1>
-        <p class="sub">Curated palettes for Aether Administration (WordPress) — sync directly from Settings → Theme Store.</p>
+      <div class="brand-row">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 8L55 54H45.2L32 27.2L18.8 54H9L32 8Z" fill="currentColor"/>
+            <circle cx="32" cy="46.5" r="5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Aether Community Theme Store</h1>
+          <p class="sub">Curated palettes for Aether Administration — click any card to preview live, or craft your own in Theme Studio.</p>
+        </div>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="./submit.html">Submit a Theme</a>
+        <span class="theme-pill" title="Current page theme palette">
+          <span id="active-ui-theme-dot" class="theme-pill-dot"></span>
+          <span>Theme: <strong id="active-ui-theme-name">Catppuccin Mocha</strong></span>
+        </span>
+        <a class="btn btn-primary" href="./submit.html" data-carry-ui="true">Theme Studio &amp; Submit</a>
         <a class="btn" href="https://github.com/monkeyphantor/aether-theme-store" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
       </div>
     </header>
+
     <div class="toolbar">
-      <input id="search" class="search-input" type="search" placeholder="Search themes by name, author, or description…" aria-label="Search themes">
-      <div class="sort-group" role="group" aria-label="Sort themes">
-        <span class="sort-label">Sort:</span>
-        <button type="button" class="sort-btn is-active" data-sort="popularity">Popularity</button>
-        <button type="button" class="sort-btn" data-sort="newest">Newest</button>
-        <button type="button" class="sort-btn" data-sort="oldest">Oldest</button>
-        <button type="button" class="sort-btn" data-sort="alphabet">A–Z</button>
+      <input id="search" class="search-input" type="search" placeholder="Search themes by name, author, tag, or description…" aria-label="Search themes">
+      <div class="filter-controls">
+        <div class="sort-group" role="group" aria-label="Filter by mode">
+          <button type="button" class="sort-btn is-active" data-mode="all">All</button>
+          <button type="button" class="sort-btn" data-mode="dark">Dark</button>
+          <button type="button" class="sort-btn" data-mode="light">Light</button>
+        </div>
+        <div class="sort-group" role="group" aria-label="Sort themes">
+          <span class="sort-label">Sort:</span>
+          <button type="button" class="sort-btn is-active" data-sort="popularity">Popularity</button>
+          <button type="button" class="sort-btn" data-sort="newest">Newest</button>
+          <button type="button" class="sort-btn" data-sort="oldest">Oldest</button>
+          <button type="button" class="sort-btn" data-sort="alphabet">A–Z</button>
+        </div>
       </div>
     </div>
+
     <div id="grid" class="grid">Loading catalog…</div>
   </div>
+
   <script src="./config.js"></script>
   <script>
     (function () {
@@ -152,6 +288,7 @@
       var url = cfg.catalogUrl || 'https://raw.githubusercontent.com/monkeyphantor/aether-theme-store/main/catalog.json';
       var allThemes = [];
       var currentSort = 'popularity';
+      var currentMode = 'all';
       var currentQuery = '';
 
       function parseAddedMs(t, idx) {
@@ -162,10 +299,31 @@
         return idx;
       }
 
+      function buildStudioUrl(theme) {
+        var payload = {
+          id: theme.id + '-remix',
+          name: (theme.name || 'Custom') + ' Remix',
+          type: theme.type === 'light' ? 'light' : 'dark',
+          bg: theme.bg,
+          card_bg: theme.card_bg,
+          text: theme.text,
+          accent: theme.accent,
+          description: theme.description || '',
+          author: 'Aether Community',
+          tags: Array.isArray(theme.tags) ? theme.tags.slice(0, 6) : []
+        };
+        var tEnc = window.AetherStoreTheme.encodeB64Url(payload);
+        var uiEnc = window.AetherStoreTheme.encodeB64Url(window.__AETHER_ACTIVE_UI_PALETTE__ || window.AetherStoreTheme.DEFAULT_PALETTE);
+        return './submit.html#theme=' + tEnc + (uiEnc ? '&ui=' + uiEnc : '');
+      }
+
       function render() {
         var grid = document.getElementById('grid');
         var q = currentQuery.trim().toLowerCase();
+        var activeId = (window.__AETHER_ACTIVE_UI_PALETTE__ && window.__AETHER_ACTIVE_UI_PALETTE__.id) || '';
+
         var list = allThemes.filter(function (t) {
+          if (currentMode !== 'all' && t.type !== currentMode) return false;
           if (!q) return true;
           var hay = ((t.name || '') + ' ' + (t.author || '') + ' ' + (t.description || '') + ' ' + (t.tags || []).join(' ')).toLowerCase();
           return hay.indexOf(q) !== -1;
@@ -191,9 +349,17 @@
         });
 
         grid.innerHTML = '';
+        if (!list.length) {
+          grid.textContent = 'No themes match your filter.';
+          return;
+        }
+
         list.forEach(function (t) {
+          var isUiActive = activeId && t.id === activeId;
           var card = document.createElement('article');
-          card.className = 'card';
+          card.className = 'card' + (isUiActive ? ' is-active-ui' : '');
+          card.setAttribute('data-theme-id', t.id);
+
           var bar = document.createElement('div');
           bar.className = 'bar';
           (Array.isArray(t.swatches) && t.swatches.length === 4 ? t.swatches : [t.bg, t.card_bg, t.accent, t.text]).forEach(function (hex) {
@@ -201,42 +367,102 @@
             s.style.backgroundColor = hex;
             bar.appendChild(s);
           });
+
           var body = document.createElement('div');
           body.className = 'body';
+
           var head = document.createElement('div');
           head.className = 'head';
           var name = document.createElement('span');
           name.className = 'name';
           name.textContent = t.name;
           var pill = document.createElement('span');
-          pill.className = 'pill' + (t.type === 'light' ? ' light' : (t.type === 'adaptive' ? ' adaptive' : ''));
+          pill.className = 'pill';
           pill.textContent = t.type;
           head.appendChild(name);
           head.appendChild(pill);
+
           var desc = document.createElement('p');
           desc.className = 'desc';
           desc.textContent = t.description || '';
-          var meta = document.createElement('div');
-          meta.className = 'meta';
-          var authorSpan = document.createElement('span');
-          authorSpan.textContent = 'by ' + (t.author || 'Aether Community');
-          var dateSpan = document.createElement('span');
-          dateSpan.textContent = t.added_at ? String(t.added_at).slice(0, 10) : '';
-          meta.appendChild(authorSpan);
-          meta.appendChild(dateSpan);
+
           body.appendChild(head);
           body.appendChild(desc);
-          body.appendChild(meta);
+
+          if (Array.isArray(t.tags) && t.tags.length) {
+            var tagsRow = document.createElement('div');
+            tagsRow.className = 'tags-row';
+            t.tags.slice(0, 4).forEach(function (tg) {
+              var chip = document.createElement('span');
+              chip.className = 'tag-chip';
+              chip.textContent = '#' + tg;
+              tagsRow.appendChild(chip);
+            });
+            body.appendChild(tagsRow);
+          }
+
+          var foot = document.createElement('div');
+          foot.className = 'card-foot';
+
+          var meta = document.createElement('span');
+          meta.className = 'meta';
+          meta.textContent = 'by ' + (t.author || 'Aether Community');
+
+          var cardActions = document.createElement('div');
+          cardActions.className = 'card-actions';
+
+          var previewBtn = document.createElement('button');
+          previewBtn.type = 'button';
+          previewBtn.className = 'card-btn' + (isUiActive ? ' is-active' : '');
+          previewBtn.textContent = isUiActive ? 'Active' : 'Preview';
+          previewBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            if (window.AetherStoreTheme) {
+              window.AetherStoreTheme.apply(t);
+              render();
+            }
+          });
+
+          var studioLink = document.createElement('a');
+          studioLink.className = 'card-btn';
+          studioLink.textContent = 'Remix';
+          studioLink.href = buildStudioUrl(t);
+          studioLink.addEventListener('click', function (ev) { ev.stopPropagation(); });
+
+          cardActions.appendChild(previewBtn);
+          cardActions.appendChild(studioLink);
+
+          foot.appendChild(meta);
+          foot.appendChild(cardActions);
+          body.appendChild(foot);
+
+          card.addEventListener('click', function () {
+            if (window.AetherStoreTheme) {
+              window.AetherStoreTheme.apply(t);
+              render();
+            }
+          });
+
           card.appendChild(bar);
           card.appendChild(body);
           grid.appendChild(card);
         });
       }
 
-      document.querySelectorAll('.sort-btn').forEach(function (btn) {
+      document.querySelectorAll('[data-sort]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           currentSort = btn.getAttribute('data-sort') || 'popularity';
-          document.querySelectorAll('.sort-btn').forEach(function (b) {
+          document.querySelectorAll('[data-sort]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentMode = btn.getAttribute('data-mode') || 'all';
+          document.querySelectorAll('[data-mode]').forEach(function (b) {
             b.classList.toggle('is-active', b === btn);
           });
           render();
