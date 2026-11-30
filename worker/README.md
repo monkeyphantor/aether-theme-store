@@ -49,3 +49,17 @@ window.AETHER_STORE_CONFIG = {
 };
 ```
 Commit & push to `main` — your zero-signup CAPTCHA-protected submission page is live!
+
+## Optional: VPN & Proxy Blocking (Free 1,000 Lookups/Day)
+Tor exit nodes (`T1`) are blocked automatically at zero cost. To also block commercial VPNs and proxies, add **either** free-tier API key as a Worker secret:
+
+- **[proxycheck.io](https://proxycheck.io/)** (1,000 free lookups/day):
+  ```bash
+  npx wrangler secret put PROXYCHECK_API_KEY
+  ```
+- **[vpnapi.io](https://vpnapi.io/)** (1,000 free lookups/day):
+  ```bash
+  npx wrangler secret put VPNAPI_KEY
+  ```
+
+Lookups run **only after** Turnstile CAPTCHA & schema validation succeed, are cached per hashed IP for **24 hours**, and fail open if the upstream service is temporarily unavailable. Verify the active provider anytime at `GET /health`.

@@ -325,6 +325,111 @@ function ghErrorDetail(res) {
     return msg ? ` (GitHub ${status}: ${msg})` : ` (GitHub ${status})`;
 }
 
+
+async function checkVpnOrProxy(ip, request, env) {
+    const vpnAction = String(env.VPN_ACTION || 'block').trim().toLowerCase();
+    if (vpnAction === 'off' || vpnAction === 'disabled') {
+        return { blocked: false, provider: 'disabled' };
+    }
+
+    // 1. Zero-cost native Cloudflare Tor exit node detection
+    const blockTor = String(env.BLOCK_TOR ?? 'true').trim().toLowerCase() !== 'false';
+    const cfCountry = request && request.cf && request.cf.country ? String(request.cf.country).toUpperCase() : '';
+    if (blockTor && cfCountry === 'T1') {
+        return {
+            blocked: true,
+            provider: 'cloudflare-tor',
+            reason: 'Tor exit nodes are not allowed for theme submissions. Please submit from a standard connection.',
+        };
+    }
+
+    const proxycheckKey = normalizeToken(env.PROXYCHECK_API_KEY);
+    const vpnapiKey = normalizeToken(env.VPNAPI_KEY);
+    if (!proxycheckKey && !vpnapiKey) {
+        return { blocked: false, provider: 'tor-only' };
+    }
+
+    if (!ip || ip === '0.0.0.0' || ip === '127.0.0.1' || ip === '::1') {
+        return { blocked: false, provider: 'local' };
+    }
+
+    const provider = proxycheckKey ? 'proxycheck' : 'vpnapi';
+    const ipHash = await hashIp(ip, (env.TURNSTILE_SECRET_KEY || 'aether-salt') + ':vpn');
+    const cache = caches.default;
+    const cacheReq = new Request(`https://vpn-check.internal/v1/${provider}/${ipHash}`);
+    const cached = await cache.match(cacheReq);
+    if (cached) {
+        try {
+            const verdict = await cached.json();
+            if (verdict && verdict.blocked) {
+                return {
+                    blocked: true,
+                    provider,
+                    reason: 'VPN, proxy, or anonymizer connections are not allowed for theme submissions. Please disable your VPN and try again.',
+                };
+            }
+            return { blocked: false, provider, cached: true };
+        } catch {
+            // Fall through to live lookup if cache corrupt
+        }
+    }
+
+    let isVpn = false;
+    try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        try {
+            if (provider === 'proxycheck') {
+                const res = await fetch(
+                    `https://proxycheck.io/v2/${encodeURIComponent(ip)}?key=${encodeURIComponent(proxycheckKey)}&vpn=1&asn=1`,
+                    { signal: controller.signal, headers: { 'Accept': 'application/json' } }
+                );
+                if (res.ok) {
+                    const data = await res.json();
+                    const entry = data && data[ip];
+                    if (entry && entry.proxy === 'yes') {
+                        isVpn = true;
+                    }
+                }
+            } else {
+                const res = await fetch(
+                    `https://vpnapi.io/api/${encodeURIComponent(ip)}?key=${encodeURIComponent(vpnapiKey)}`,
+                    { signal: controller.signal, headers: { 'Accept': 'application/json' } }
+                );
+                if (res.ok) {
+                    const data = await res.json();
+                    const sec = data && data.security;
+                    if (sec && (sec.vpn || sec.proxy || sec.tor || sec.relay)) {
+                        isVpn = true;
+                    }
+                }
+            }
+        } finally {
+            clearTimeout(timer);
+        }
+    } catch {
+        // Fail open if third-party IP intelligence provider is temporarily unreachable
+        return { blocked: false, provider, fallback: true };
+    }
+
+    // Cache verdict for 24h so repeat checks cost 0 external API lookups
+    await cache.put(
+        cacheReq,
+        new Response(JSON.stringify({ blocked: isVpn }), {
+            headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=86400' },
+        })
+    );
+
+    if (isVpn) {
+        return {
+            blocked: true,
+            provider,
+            reason: 'VPN, proxy, or anonymizer connections are not allowed for theme submissions. Please disable your VPN and try again.',
+        };
+    }
+    return { blocked: false, provider };
+}
+
 async function ghApi(path, env, options = {}) {
     const owner = String(env.GITHUB_OWNER || 'monkeyphantor').trim();
     const repo = String(env.GITHUB_REPO || 'aether-theme-store').trim();
@@ -370,7 +475,15 @@ export default {
         }
 
         if (request.method === 'GET' && url.pathname === '/health') {
-            return jsonResponse({ ok: true, service: 'aether-theme-submit' }, 200, env, origin);
+            const vpnProvider = normalizeToken(env.PROXYCHECK_API_KEY)
+                ? 'proxycheck'
+                : (normalizeToken(env.VPNAPI_KEY) ? 'vpnapi' : 'tor-only');
+            return jsonResponse(
+                { ok: true, service: 'aether-theme-submit', vpnCheckProvider: vpnProvider },
+                200,
+                env,
+                origin
+            );
         }
 
         if (request.method !== 'POST' || (url.pathname !== '/submit' && url.pathname !== '/')) {
@@ -429,6 +542,12 @@ export default {
                 origin,
                 { 'Retry-After': String(rate.retryAfter) }
             );
+        }
+
+        // VPN / Proxy / Tor check (cached 24h per hashed IP; only runs after Turnstile & schema pass)
+        const vpn = await checkVpnOrProxy(clientIp, request, env);
+        if (vpn.blocked) {
+            return jsonResponse({ ok: false, error: vpn.reason }, 403, env, origin);
         }
 
         const baseBranch = env.GITHUB_BASE_BRANCH || 'main';

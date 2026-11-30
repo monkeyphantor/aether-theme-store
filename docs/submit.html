@@ -6,6 +6,18 @@
 <title>Theme Studio &amp; Submit — Aether Community Theme Store</title>
 <link rel="icon" type="image/svg+xml" href="./aether-symbol.svg">
 <script src="./aether-theme.js"></script>
+<script>
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var isEmbedded = params.get('embed') === '1' || params.get('embed') === 'true' || window.self !== window.top;
+      if (isEmbedded) {
+        document.documentElement.classList.add('is-embedded');
+        document.documentElement.setAttribute('data-aether-embed', 'true');
+      }
+    } catch (e) {}
+  })();
+</script>
 <style>
   :root {
     --ui-bg: #1e1e2e;
@@ -560,6 +572,38 @@
     font-size: 11.5px;
     overflow-x: auto;
     border: 1px solid var(--ui-border-subtle);
+  }
+
+  /* Chromeless iframe embed mode (?embed=1 inside Aether Settings Drawer) */
+  html.is-embedded body {
+    padding: 12px 12px 24px;
+    background: var(--ui-bg);
+    min-height: 0;
+  }
+  html.is-embedded .topbar {
+    display: none !important;
+  }
+  html.is-embedded .container {
+    max-width: 100%;
+  }
+  html.is-embedded .panel {
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: none;
+  }
+  html.is-embedded .layout {
+    gap: 14px;
+  }
+  @media (max-width: 820px) {
+    html.is-embedded .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+  html.is-embedded ::-webkit-scrollbar { width: 7px; height: 7px; }
+  html.is-embedded ::-webkit-scrollbar-track { background: transparent; }
+  html.is-embedded ::-webkit-scrollbar-thumb {
+    background: rgba(var(--ui-accent-rgb), 0.35);
+    border-radius: 999px;
   }
 </style>
 </head>
@@ -1417,6 +1461,17 @@
                 'ok',
                 '<strong>Theme submitted!</strong> Opened <a href="' + prUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">' + prNum + '</a> for maintainer 1-click approval. Once merged, it appears in <strong>Sync GitHub</strong> within ~10 seconds.'
               );
+              try {
+                if (window.parent && window.parent !== window) {
+                  window.parent.postMessage({
+                    type: 'aether-theme-submitted',
+                    id: res.data.id || p.id,
+                    name: p.name,
+                    prNumber: res.data.prNumber || null,
+                    prUrl: prUrl
+                  }, '*');
+                }
+              } catch (postErr) {}
             } else {
               var errMsg = (res.data && res.data.error) ? res.data.error : 'Submission failed (HTTP ' + res.status + ').';
               if (res.status === 500 && /token/i.test(errMsg)) {
@@ -1437,6 +1492,16 @@
               turnstileToken = '';
             }
           });
+      });
+
+      window.addEventListener('message', function (ev) {
+        if (!ev || !ev.data || typeof ev.data !== 'object') return;
+        if (ev.data.type === 'aether-set-palette' && ev.data.palette && window.AetherStoreTheme && window.AetherStoreTheme.applyUiPalette) {
+          savedUiPalette = ev.data.palette;
+          if (!livePagePreview) {
+            window.AetherStoreTheme.applyUiPalette(savedUiPalette);
+          }
+        }
       });
 
       decodePrefillFromHash();

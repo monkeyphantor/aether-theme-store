@@ -10,6 +10,8 @@ ALLOWED_ORIGIN = "https://monkeyphantor.github.io"
 MAX_PER_HOUR = "2"
 MAX_PER_DAY = "5"
 MAX_OPEN_PRS = "25"
+BLOCK_TOR = "true"
+VPN_ACTION = "block" # "block" or "off" (set PROXYCHECK_API_KEY or VPNAPI_KEY secret to enable VPN/Proxy detection)
 
 # Optional (recommended for strict global rate-limiting across all Cloudflare edge PoPs):
 # Run `npx wrangler kv namespace create RATE_LIMIT_KV` and paste the returned ID below.
