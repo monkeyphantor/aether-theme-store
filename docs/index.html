@@ -30,7 +30,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
   h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
   .sub { margin: 0; color: var(--muted); font-size: 14px; }
@@ -51,6 +51,43 @@
   }
   .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
   .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .search-input {
+    flex: 1 1 220px;
+    min-width: 180px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+  }
+  .sort-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sort-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+  .sort-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .sort-btn:hover { color: var(--text); border-color: var(--accent); }
+  .sort-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -81,7 +118,7 @@
   .pill.light { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
   .pill.adaptive { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; }
   .desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; flex: 1; }
-  .meta { font-size: 12px; color: var(--muted); opacity: 0.85; }
+  .meta { font-size: 12px; color: var(--muted); opacity: 0.85; display: flex; justify-content: space-between; gap: 8px; }
 </style>
 </head>
 <body>
@@ -96,6 +133,16 @@
         <a class="btn" href="https://github.com/monkeyphantor/aether-theme-store" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
       </div>
     </header>
+    <div class="toolbar">
+      <input id="search" class="search-input" type="search" placeholder="Search themes by name, author, or description…" aria-label="Search themes">
+      <div class="sort-group" role="group" aria-label="Sort themes">
+        <span class="sort-label">Sort:</span>
+        <button type="button" class="sort-btn is-active" data-sort="popularity">Popularity</button>
+        <button type="button" class="sort-btn" data-sort="newest">Newest</button>
+        <button type="button" class="sort-btn" data-sort="oldest">Oldest</button>
+        <button type="button" class="sort-btn" data-sort="alphabet">A–Z</button>
+      </div>
+    </div>
     <div id="grid" class="grid">Loading catalog…</div>
   </div>
   <script src="./config.js"></script>
@@ -103,10 +150,48 @@
     (function () {
       var cfg = window.AETHER_STORE_CONFIG || {};
       var url = cfg.catalogUrl || 'https://raw.githubusercontent.com/monkeyphantor/aether-theme-store/main/catalog.json';
-      fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+      var allThemes = [];
+      var currentSort = 'popularity';
+      var currentQuery = '';
+
+      function parseAddedMs(t, idx) {
+        if (t && t.added_at) {
+          var ms = Date.parse(t.added_at);
+          if (!Number.isNaN(ms)) return ms;
+        }
+        return idx;
+      }
+
+      function render() {
         var grid = document.getElementById('grid');
+        var q = currentQuery.trim().toLowerCase();
+        var list = allThemes.filter(function (t) {
+          if (!q) return true;
+          var hay = ((t.name || '') + ' ' + (t.author || '') + ' ' + (t.description || '') + ' ' + (t.tags || []).join(' ')).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        list.sort(function (a, b) {
+          if (currentSort === 'popularity') {
+            var diff = (Number(b.popularity) || 0) - (Number(a.popularity) || 0);
+            if (diff !== 0) return diff;
+            return (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' });
+          }
+          if (currentSort === 'newest') {
+            var diffN = parseAddedMs(b, b._idx) - parseAddedMs(a, a._idx);
+            if (diffN !== 0) return diffN;
+            return (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' });
+          }
+          if (currentSort === 'oldest') {
+            var diffO = parseAddedMs(a, a._idx) - parseAddedMs(b, b._idx);
+            if (diffO !== 0) return diffO;
+            return (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' });
+          }
+          return (a.name || '').localeCompare(b.name || '', undefined, { sensitivity: 'base' });
+        });
+
         grid.innerHTML = '';
-        (data.themes || []).forEach(function (t) {
+        list.forEach(function (t) {
           var card = document.createElement('article');
           card.className = 'card';
           var bar = document.createElement('div');
@@ -133,7 +218,12 @@
           desc.textContent = t.description || '';
           var meta = document.createElement('div');
           meta.className = 'meta';
-          meta.textContent = 'by ' + (t.author || 'Aether Community');
+          var authorSpan = document.createElement('span');
+          authorSpan.textContent = 'by ' + (t.author || 'Aether Community');
+          var dateSpan = document.createElement('span');
+          dateSpan.textContent = t.added_at ? String(t.added_at).slice(0, 10) : '';
+          meta.appendChild(authorSpan);
+          meta.appendChild(dateSpan);
           body.appendChild(head);
           body.appendChild(desc);
           body.appendChild(meta);
@@ -141,6 +231,29 @@
           card.appendChild(body);
           grid.appendChild(card);
         });
+      }
+
+      document.querySelectorAll('.sort-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentSort = btn.getAttribute('data-sort') || 'popularity';
+          document.querySelectorAll('.sort-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          render();
+        });
+      });
+
+      document.getElementById('search').addEventListener('input', function (e) {
+        currentQuery = e.target.value || '';
+        render();
+      });
+
+      fetch(url).then(function (r) { return r.json(); }).then(function (data) {
+        allThemes = (data.themes || []).map(function (t, idx) {
+          t._idx = idx;
+          return t;
+        });
+        render();
       }).catch(function () {
         document.getElementById('grid').textContent = 'Could not load catalog.json.';
       });
