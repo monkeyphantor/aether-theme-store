@@ -1,80 +1,46 @@
 # Aether Administration — Community Theme Store
 
-Official public theme catalog for the [**Aether Administration**](https://github.com/monkeyphantor/aether-administration) WordPress plugin.
+Official community color palette catalog for **[Aether Administration](https://github.com/monkeyphantor/aether-administration)** (WordPress).
 
-- **Live Catalog URL:**
-  ```
-  https://raw.githubusercontent.com/monkeyphantor/aether-theme-store/main/catalog.json
-  ```
-- **Privacy-First:** Aether Administration never calls GitHub automatically on page load. Administrators explicitly click **Sync GitHub** in the Theme Store tab to fetch new community themes.
+- **Browse Online**: https://monkeyphantor.github.io/aether-theme-store/
+- **1-Click Zero-Signup Submit Form**: https://monkeyphantor.github.io/aether-theme-store/submit.html
+- **Live `catalog.json` URL**: `https://raw.githubusercontent.com/monkeyphantor/aether-theme-store/main/catalog.json`
 
 ---
 
-## How to Add a New Theme (2 Minutes)
+## How to Submit a Theme (No GitHub Account Required!)
 
-### Option A — Export Directly from WordPress (Fastest)
-1. Open **Settings → Color Palettes → Edit Theme** in Aether Administration.
-2. Fine-tune your colors in **Theme Studio** and save your custom palette.
-3. Open **Color Palettes**, find your custom theme card, and click the **Export JSON** button (`</>`) to copy the ready-to-publish JSON to your clipboard.
-4. Click [**Add new file in `themes/`**](https://github.com/monkeyphantor/aether-theme-store/new/main/themes), name it `<your-theme-id>.json`, paste your JSON, and commit (or open a Pull Request).
-5. GitHub Actions automatically validates your file and rebuilds `catalog.json` — your theme appears live as soon as users click **Sync GitHub**!
+1. Design your custom palette in WordPress under **Settings Drawer → Edit Theme (Theme Studio)** and click **Save as New Theme**.
+2. Open **Settings Drawer → Color Palettes → Themes** (filter by **Custom**).
+3. Click the **Publish to Store** cloud-upload icon on your theme card — this opens the pre-filled submission page at [`submit.html`](https://monkeyphantor.github.io/aether-theme-store/submit.html) with your live preview and WCAG contrast checks already loaded.
+4. Complete the quick Cloudflare Turnstile human check and click **Submit Theme for Review**.
+5. A moderated Pull Request with visual color swatches is opened automatically. Once merged, GitHub Actions rebuilds `catalog.json` within ~10 seconds and every user can pull your theme via **Sync GitHub**.
 
-### Option B — Manual JSON File
-Create `themes/<id>.json` matching this schema:
+> **Maintainer Setup**: See [`worker/README.md`](./worker/README.md) for the 3-minute free Cloudflare Worker + Turnstile deployment guide.
+
+---
+
+## Submitting Manually via Pull Request
+
+Add a new JSON file at `themes/<your-slug>.json`:
 
 ```json
 {
-  "id": "ocean-dusk",
-  "name": "Ocean Dusk",
+  "id": "midnight-jade",
+  "name": "Midnight Jade",
   "type": "dark",
-  "bg": "#0f172a",
-  "card_bg": "#1e293b",
-  "text": "#e2e8f0",
-  "accent": "#38bdf8",
-  "description": "Deep ocean slate with luminous sky-blue highlights.",
+  "bg": "#0e1715",
+  "card_bg": "#152420",
+  "text": "#e4f2ed",
+  "accent": "#34d399",
+  "description": "Deep forest night canvas with crisp emerald jade highlights.",
   "author": "Your Name",
-  "source": "GitHub · aether-theme-store",
-  "tags": ["ocean", "blue", "dark"]
+  "tags": ["dark", "green", "minimal"]
 }
 ```
 
-### Validation Rules
-- `id`: lowercase alphanumeric, hyphens/underscores (`2–40` chars), must match filename `<id>.json`.
-- `name`: `2–60` characters.
-- `type`: `"dark"` or `"light"`.
-- `bg`, `card_bg`, `text`, `accent`: 6-digit hex colors (`#rrggbb`).
-- `description`: `8–160` characters.
-- `author`: `2–60` characters.
-
-### Local Validation & Build
-```bash
-node scripts/build-catalog.mjs --check   # Validate all themes/*.json
-node scripts/build-catalog.mjs           # Rebuild catalog.json
-```
-
----
-
-## Hosting Your Own Private / Custom Theme Store
-
-Want to host your own catalog instead of the default community store? Fork this repository, publish your `catalog.json`, and point WordPress to your raw URL in `wp-config.php`:
-
-```php
-define('FAM_THEME_STORE_URL', 'https://raw.githubusercontent.com/<your-user>/<your-repo>/main/catalog.json');
-```
-
-Or via a WordPress filter:
-
-```php
-add_filter('fam_theme_store_url', function () {
-    return 'https://raw.githubusercontent.com/<your-user>/<your-repo>/main/catalog.json';
-});
-```
-
-To force strictly offline-only mode (hiding the Sync GitHub button), set:
-
-```php
-define('FAM_THEME_STORE_URL', '');
-```
+Run `node scripts/build-catalog.mjs --check` locally or open a PR — CI validates every file and automatically compiles `catalog.json` on merge.
 
 ## License
-GNU General Public License v2.0 or later (`GPL-2.0-or-later`).
+
+Licensed under the [GNU General Public License v2.0 or later](./LICENSE).

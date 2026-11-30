@@ -1,0 +1,19 @@
+name = "aether-theme-submit"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+GITHUB_OWNER = "monkeyphantor"
+GITHUB_REPO = "aether-theme-store"
+GITHUB_BASE_BRANCH = "main"
+ALLOWED_ORIGIN = "https://monkeyphantor.github.io"
+MAX_PER_HOUR = "2"
+MAX_PER_DAY = "5"
+MAX_OPEN_PRS = "25"
+
+# Optional (recommended for strict global rate-limiting across all Cloudflare edge PoPs):
+# Run `npx wrangler kv namespace create RATE_LIMIT_KV` and paste the returned ID below.
+# If omitted, the Worker falls back gracefully to Cloudflare's per-PoP Cache API rate limiter.
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT_KV"
+# id = "YOUR_KV_NAMESPACE_ID"

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit a Theme — Aether Community Theme Store</title>
+<style>
+  :root {
+    --ui-bg: #0f111d;
+    --ui-surface: #171a2d;
+    --ui-surface-2: #1f243d;
+    --ui-border: rgba(139, 92, 246, 0.28);
+    --ui-text: #e6ebff;
+    --ui-muted: #98a3c7;
+    --ui-accent: #8b5cf6;
+    --ui-ok: #10b981;
+    --ui-warn: #f59e0b;
+    --ui-err: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at 80% 0%, rgba(139, 92, 246, 0.18), transparent 45%), var(--ui-bg);
+    color: var(--ui-text);
+    min-height: 100vh;
+    padding: 28px 18px 60px;
+  }
+  .container { max-width: 980px; margin: 0 auto; }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .brand h1 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.02em; }
+  .brand p { margin: 0; font-size: 13.5px; color: var(--ui-muted); }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .nav-link:hover { border-color: var(--ui-accent); }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .panel h2 { margin: 0 0 14px; font-size: 16px; }
+  .prefill-banner {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #a7f3d0;
+    font-size: 13px;
+  }
+  .prefill-banner.is-visible { display: flex; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 540px) { .grid-2 { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 13px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--ui-muted); }
+  .field input[type="text"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: var(--ui-surface-2);
+    color: var(--ui-text);
+    font-size: 13.5px;
+    font-family: inherit;
+    outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--ui-accent);
+  }
+  .field small { font-size: 11px; color: var(--ui-muted); }
+  .color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .color-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--ui-surface-2);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+  }
+  .color-card-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .color-card-label { font-size: 11px; color: var(--ui-muted); font-weight: 600; }
+  .color-hex-input {
+    width: 78px;
+    padding: 2px 5px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--ui-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+  }
+  .color-hex-input:focus { border-color: var(--ui-accent); background: rgba(0, 0, 0, 0.2); outline: none; }
+  .color-card input[type="color"] {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+  /* Live Aether Preview Mockup */
+  .preview-shell {
+    border-radius: 14px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: background-color 0.15s ease, color 0.15s ease;
+    margin-bottom: 14px;
+  }
+  .mock-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .mock-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; margin-right: 6px; }
+  .mock-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .mock-body { display: grid; grid-template-columns: 118px 1fr; gap: 10px; }
+  .mock-rail {
+    border-radius: 10px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mock-item {
+    padding: 6px 8px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .mock-canvas {
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mock-title { font-size: 14px; font-weight: 700; }
+  .mock-desc { font-size: 12px; opacity: 0.82; line-height: 1.4; }
+  .swatch-strip { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .swatch-strip span { flex: 1; }
+  /* Contrast badges */
+  .checks { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+  .check-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: var(--ui-surface-2);
+    font-size: 12.5px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .badge.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+  .badge.fail { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+  .turnstile-box { margin: 12px 0 14px; min-height: 68px; }
+  .notice {
+    padding: 11px 13px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .notice.info { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd; }
+  .notice.err { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.4); color: #fecdd3; }
+  .notice.ok { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.42); color: #a7f3d0; }
+  .notice a { color: inherit; font-weight: 700; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  button.primary, button.secondary, a.secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+  button.primary { background: var(--ui-accent); color: #fff; flex: 1; }
+  button.primary:disabled { opacity: 0.55; cursor: not-allowed; }
+  button.secondary, a.secondary {
+    background: var(--ui-surface-2);
+    border-color: var(--ui-border);
+    color: var(--ui-text);
+  }
+  .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+  pre.json-out {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #0b0d17;
+    color: #c7d2fe;
+    font-size: 11.5px;
+    overflow-x: auto;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>Submit a Community Theme</h1>
+        <p>No account or sign-up required. Verified submissions open a moderated PR for 1-click approval.</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a class="nav-link" href="./index.html">Browse Store</a>
+        <a class="nav-link" id="repo-link" href="https://github.com/monkeyphantor/aether-theme-store" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+
+    <div id="prefill-banner" class="prefill-banner" role="status">
+      <strong>Loaded from Aether Administration!</strong>
+      <span>Review your palette below, complete the quick check, and click Submit Theme.</span>
+    </div>
+
+    <div class="layout">
+      <!-- Left: Theme Form -->
+      <form id="submit-form" class="panel" novalidate>
+        <h2>Theme Details</h2>
+
+        <!-- Honeypot field (hidden from humans, traps naive bots) -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="theme-name">Theme Name *</label>
+            <input type="text" id="theme-name" maxlength="60" required placeholder="e.g. Midnight Jade" value="Midnight Jade">
+          </div>
+          <div class="field">
+            <label for="theme-id">Theme Slug (ID) *</label>
+            <input type="text" id="theme-id" maxlength="48" required placeholder="midnight-jade" value="midnight-jade">
+            <small>Lowercase letters, numbers, and hyphens</small>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="theme-type">Mode *</label>
+            <select id="theme-type">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="theme-author">Author / Handle *</label>
+            <input type="text" id="theme-author" maxlength="60" required placeholder="Your name or @handle" value="Aether Community">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="theme-desc">Short Description *</label>
+          <input type="text" id="theme-desc" maxlength="160" required placeholder="Describe the mood and color balance of your theme" value="Deep forest night canvas with crisp emerald jade highlights.">
+        </div>
+
+        <div class="field">
+          <label for="theme-tags">Tags (comma-separated, up to 6)</label>
+          <input type="text" id="theme-tags" maxlength="140" placeholder="dark, green, minimal" value="dark, green, minimal">
+        </div>
+
+        <h2 style="margin-top:16px;">Palette Colors</h2>
+        <div class="color-grid">
+          <div class="color-card">
+            <div class="color-card-meta">
+              <span class="color-card-label">Background (bg)</span>
+              <input type="text" class="color-hex-input" id="hex-bg" value="#0e1715" maxlength="7" spellcheck="false">
+            </div>
+            <input type="color" id="pick-bg" value="#0e1715" aria-label="Background color">
+          </div>
+          <div class="color-card">
+            <div class="color-card-meta">
+              <span class="color-card-label">Surface (card_bg)</span>
+              <input type="text" class="color-hex-input" id="hex-card_bg" value="#152420" maxlength="7" spellcheck="false">
+            </div>
+            <input type="color" id="pick-card_bg" value="#152420" aria-label="Surface color">
+          </div>
+          <div class="color-card">
+            <div class="color-card-meta">
+              <span class="color-card-label">Text (text)</span>
+              <input type="text" class="color-hex-input" id="hex-text" value="#e4f2ed" maxlength="7" spellcheck="false">
+            </div>
+            <input type="color" id="pick-text" value="#e4f2ed" aria-label="Text color">
+          </div>
+          <div class="color-card">
+            <div class="color-card-meta">
+              <span class="color-card-label">Accent (accent)</span>
+              <input type="text" class="color-hex-input" id="hex-accent" value="#34d399" maxlength="7" spellcheck="false">
+            </div>
+            <input type="color" id="pick-accent" value="#34d399" aria-label="Accent color">
+          </div>
+        </div>
+
+        <div id="setup-notice" class="notice info" style="display:none;"></div>
+        <div id="status-box" class="notice" style="display:none;" role="status" aria-live="polite"></div>
+
+        <div id="turnstile-wrap" class="turnstile-box" style="display:none;">
+          <div id="turnstile-container"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="submit-btn" class="primary">Submit Theme for Review</button>
+          <button type="button" id="copy-json-btn" class="secondary">Copy JSON</button>
+          <a id="fallback-issue-btn" class="secondary" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Submit via GitHub Issue</a>
+        </div>
+      </form>
+
+      <!-- Right: Live Preview + WCAG Contrast + JSON -->
+      <aside class="panel">
+        <h2>Live Preview</h2>
+        <div id="preview-shell" class="preview-shell">
+          <div id="mock-bar" class="mock-bar">
+            <span><span id="mock-dot" class="mock-dot"></span><span id="mock-bar-title">Aether Admin Bar</span></span>
+            <span id="mock-pill" class="mock-pill">Accent</span>
+          </div>
+          <div class="mock-body">
+            <div id="mock-rail" class="mock-rail">
+              <div id="mock-item-active" class="mock-item">Dashboard</div>
+              <div class="mock-item">Posts</div>
+              <div class="mock-item">Plugins</div>
+              <div class="mock-item">Settings</div>
+            </div>
+            <div id="mock-canvas" class="mock-canvas">
+              <div id="mock-title" class="mock-title">Midnight Jade</div>
+              <div id="mock-desc" class="mock-desc">Deep forest night canvas with crisp emerald jade highlights.</div>
+              <div class="swatch-strip">
+                <span id="sw-bg"></span>
+                <span id="sw-card"></span>
+                <span id="sw-accent"></span>
+                <span id="sw-text"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2>Quality &amp; Accessibility Checks</h2>
+        <div class="checks">
+          <div class="check-row">
+            <span>Text vs Background (min 4.5:1)</span>
+            <span id="chk-bg-text" class="badge ok">—</span>
+          </div>
+          <div class="check-row">
+            <span>Text vs Surface (min 3.5:1)</span>
+            <span id="chk-card-text" class="badge ok">—</span>
+          </div>
+          <div class="check-row">
+            <span>Accent vs Background (min 2.2:1)</span>
+            <span id="chk-bg-accent" class="badge ok">—</span>
+          </div>
+        </div>
+
+        <details>
+          <summary style="cursor:pointer;font-size:12.5px;color:var(--ui-muted);font-weight:600;">Generated themes/&lt;id&gt;.json</summary>
+          <pre id="json-preview" class="json-out"></pre>
+        </details>
+      </aside>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.AETHER_STORE_CONFIG || {};
+      var repoUrl = cfg.repoUrl || 'https://github.com/monkeyphantor/aether-theme-store';
+      document.getElementById('repo-link').href = repoUrl;
+
+      var fields = {
+        name: document.getElementById('theme-name'),
+        id: document.getElementById('theme-id'),
+        type: document.getElementById('theme-type'),
+        author: document.getElementById('theme-author'),
+        description: document.getElementById('theme-desc'),
+        tags: document.getElementById('theme-tags'),
+        website: document.getElementById('website')
+      };
+      var colorKeys = ['bg', 'card_bg', 'text', 'accent'];
+      var slugManuallyEdited = false;
+      var turnstileToken = '';
+      var turnstileWidgetId = null;
+
+      function slugify(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 48);
+      }
+
+      function normalizeHex(val, fallback) {
+        var s = String(val || '').trim();
+        if (/^#[0-9a-f]{6}$/i.test(s)) return s.toLowerCase();
+        if (/^[0-9a-f]{6}$/i.test(s)) return '#' + s.toLowerCase();
+        return fallback;
+      }
+
+      function hexToRgb(hex) {
+        var h = normalizeHex(hex, '#000000').slice(1);
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      }
+
+      function relLuminance(hex) {
+        var rgb = hexToRgb(hex).map(function (c) {
+          var v = c / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+      }
+
+      function contrastRatio(hexA, hexB) {
+        var l1 = relLuminance(hexA);
+        var l2 = relLuminance(hexB);
+        var bright = Math.max(l1, l2);
+        var dark = Math.min(l1, l2);
+        return (bright + 0.05) / (dark + 0.05);
+      }
+
+      function buildPayload() {
+        var tags = (fields.tags.value || '')
+          .split(',')
+          .map(function (t) { return t.trim().slice(0, 24); })
+          .filter(Boolean)
+          .slice(0, 6);
+        return {
+          id: slugify(fields.id.value || fields.name.value) || 'custom-theme',
+          name: (fields.name.value || '').trim().slice(0, 60),
+          type: fields.type.value === 'light' ? 'light' : 'dark',
+          bg: normalizeHex(document.getElementById('hex-bg').value, '#0e1715'),
+          card_bg: normalizeHex(document.getElementById('hex-card_bg').value, '#152420'),
+          text: normalizeHex(document.getElementById('hex-text').value, '#e4f2ed'),
+          accent: normalizeHex(document.getElementById('hex-accent').value, '#34d399'),
+          description: (fields.description.value || '').trim().slice(0, 160),
+          author: (fields.author.value || '').trim().slice(0, 60) || 'Aether Community',
+          tags: tags
+        };
+      }
+
+      function setBadge(id, ratio, min) {
+        var el = document.getElementById(id);
+        var ok = ratio >= min;
+        el.textContent = ratio.toFixed(2) + ':1 ' + (ok ? 'PASS' : 'LOW');
+        el.className = 'badge ' + (ok ? 'ok' : 'fail');
+        return ok;
+      }
+
+      function updatePreview() {
+        var p = buildPayload();
+        var accentContrast = relLuminance(p.accent) > 0.35 ? '#0f172a' : '#ffffff';
+
+        var shell = document.getElementById('preview-shell');
+        shell.style.backgroundColor = p.bg;
+        shell.style.color = p.text;
+        shell.style.borderColor = p.accent + '55';
+
+        var bar = document.getElementById('mock-bar');
+        bar.style.backgroundColor = p.card_bg;
+        bar.style.color = p.text;
+        document.getElementById('mock-dot').style.backgroundColor = p.accent;
+
+        var pill = document.getElementById('mock-pill');
+        pill.style.backgroundColor = p.accent;
+        pill.style.color = accentContrast;
+
+        var rail = document.getElementById('mock-rail');
+        rail.style.backgroundColor = p.card_bg;
+
+        var activeItem = document.getElementById('mock-item-active');
+        activeItem.style.backgroundColor = p.accent;
+        activeItem.style.color = accentContrast;
+
+        var canvas = document.getElementById('mock-canvas');
+        canvas.style.backgroundColor = p.card_bg;
+
+        document.getElementById('mock-title').textContent = p.name || 'Untitled Theme';
+        document.getElementById('mock-desc').textContent = p.description || 'Live palette preview';
+
+        document.getElementById('sw-bg').style.backgroundColor = p.bg;
+        document.getElementById('sw-card').style.backgroundColor = p.card_bg;
+        document.getElementById('sw-accent').style.backgroundColor = p.accent;
+        document.getElementById('sw-text').style.backgroundColor = p.text;
+
+        var ok1 = setBadge('chk-bg-text', contrastRatio(p.bg, p.text), 4.5);
+        var ok2 = setBadge('chk-card-text', contrastRatio(p.card_bg, p.text), 3.5);
+        var ok3 = setBadge('chk-bg-accent', contrastRatio(p.bg, p.accent), 2.2);
+
+        document.getElementById('json-preview').textContent = JSON.stringify(p, null, 2);
+
+        // Update fallback GitHub Issue link
+        var issueBtn = document.getElementById('fallback-issue-btn');
+        var issueTitle = encodeURIComponent('Theme Submission: ' + (p.name || p.id));
+        var issueBody = encodeURIComponent('```json\n' + JSON.stringify(p, null, 2) + '\n```');
+        issueBtn.href = repoUrl + '/issues/new?title=' + issueTitle + '&body=' + issueBody;
+
+        return { payload: p, contrastOk: ok1 && ok2 && ok3 };
+      }
+
+      // Bind color pickers <-> hex inputs
+      colorKeys.forEach(function (key) {
+        var pick = document.getElementById('pick-' + key);
+        var hex = document.getElementById('hex-' + key);
+        pick.addEventListener('input', function () {
+          hex.value = pick.value.toLowerCase();
+          updatePreview();
+        });
+        hex.addEventListener('input', function () {
+          if (/^#[0-9a-f]{6}$/i.test(hex.value.trim())) {
+            pick.value = hex.value.trim().toLowerCase();
+            updatePreview();
+          }
+        });
+      });
+
+      fields.name.addEventListener('input', function () {
+        if (!slugManuallyEdited) {
+          fields.id.value = slugify(fields.name.value);
+        }
+        updatePreview();
+      });
+      fields.id.addEventListener('input', function () {
+        slugManuallyEdited = true;
+        updatePreview();
+      });
+      [fields.type, fields.author, fields.description, fields.tags].forEach(function (el) {
+        el.addEventListener('input', updatePreview);
+        el.addEventListener('change', updatePreview);
+      });
+
+      // Decode prefilled #theme=<base64url> fragment from Aether Administration
+      function decodePrefillFromHash() {
+        var hash = window.location.hash || '';
+        var match = hash.match(/theme=([A-Za-z0-9\-_]+)/);
+        if (!match) return;
+        try {
+          var b64 = match[1].replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          var bin = atob(b64);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          var jsonStr = new TextDecoder('utf-8').decode(bytes);
+          var data = JSON.parse(jsonStr);
+          if (!data || typeof data !== 'object') return;
+
+          if (data.name) fields.name.value = String(data.name).slice(0, 60);
+          if (data.id) {
+            fields.id.value = slugify(data.id);
+            slugManuallyEdited = true;
+          } else if (data.name) {
+            fields.id.value = slugify(data.name);
+          }
+          if (data.type === 'light' || data.type === 'dark') fields.type.value = data.type;
+          if (data.author) fields.author.value = String(data.author).slice(0, 60);
+          if (data.description) fields.description.value = String(data.description).slice(0, 160);
+          if (Array.isArray(data.tags)) fields.tags.value = data.tags.join(', ');
+
+          colorKeys.forEach(function (key) {
+            if (data[key] && /^#[0-9a-f]{6}$/i.test(data[key])) {
+              var clean = data[key].toLowerCase();
+              document.getElementById('hex-' + key).value = clean;
+              document.getElementById('pick-' + key).value = clean;
+            }
+          });
+          document.getElementById('prefill-banner').classList.add('is-visible');
+        } catch (e) {
+          console.warn('Could not decode prefilled theme hash:', e);
+        }
+      }
+
+      // Copy JSON button
+      document.getElementById('copy-json-btn').addEventListener('click', function () {
+        var btn = this;
+        var text = JSON.stringify(buildPayload(), null, 2) + '\n';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = 'Copy JSON'; }, 1800);
+          });
+        }
+      });
+
+      function showStatus(kind, html) {
+        var box = document.getElementById('status-box');
+        box.className = 'notice ' + kind;
+        box.innerHTML = html;
+        box.style.display = 'block';
+      }
+
+      // Setup Worker / Turnstile UI
+      var workerConfigured = Boolean(cfg.workerUrl && cfg.turnstileSiteKey);
+      var submitBtn = document.getElementById('submit-btn');
+
+      if (workerConfigured) {
+        document.getElementById('turnstile-wrap').style.display = 'block';
+        window.onAetherTurnstileLoad = function () {
+          if (!window.turnstile) return;
+          turnstileWidgetId = window.turnstile.render('#turnstile-container', {
+            sitekey: cfg.turnstileSiteKey,
+            theme: 'dark',
+            callback: function (token) { turnstileToken = token; },
+            'expired-callback': function () { turnstileToken = ''; },
+            'error-callback': function () { turnstileToken = ''; }
+          });
+        };
+        var s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onAetherTurnstileLoad&render=explicit';
+        s.async = true;
+        s.defer = true;
+        document.head.appendChild(s);
+      } else {
+        var setupNotice = document.getElementById('setup-notice');
+        setupNotice.style.display = 'block';
+        setupNotice.innerHTML = '<strong>Direct CAPTCHA upload not deployed yet.</strong> Deploy the included <code>worker/</code> to Cloudflare Workers and set <code>workerUrl</code> + <code>turnstileSiteKey</code> in <code>docs/config.js</code> to activate zero-signup PR uploads. Until then, use <strong>Copy JSON</strong> or <strong>Submit via GitHub Issue</strong>.';
+        submitBtn.disabled = true;
+        document.getElementById('fallback-issue-btn').style.display = 'inline-flex';
+      }
+
+      document.getElementById('submit-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!workerConfigured) return;
+
+        var check = updatePreview();
+        var p = check.payload;
+        if (!p.name || p.name.length < 2) {
+          showStatus('err', 'Please enter a Theme Name (at least 2 characters).');
+          return;
+        }
+        if (!/^[a-z0-9][a-z0-9-]{1,46}[a-z0-9]$/.test(p.id)) {
+          showStatus('err', 'Theme Slug must be 3–48 lowercase letters, digits, or hyphens.');
+          return;
+        }
+        if (!p.description || p.description.length < 10) {
+          showStatus('err', 'Please provide a short description (at least 10 characters).');
+          return;
+        }
+        if (!check.contrastOk) {
+          showStatus('err', 'Please adjust your colors so all WCAG readability contrast checks pass.');
+          return;
+        }
+        if (!turnstileToken) {
+          showStatus('err', 'Please complete the human verification check before submitting.');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting…';
+        showStatus('info', 'Verifying CAPTCHA, checking contrast &amp; opening Pull Request…');
+
+        fetch(cfg.workerUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            theme: p,
+            turnstileToken: turnstileToken,
+            website: fields.website.value || ''
+          })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+          .then(function (res) {
+            if (res.status >= 200 && res.status < 300 && res.data && res.data.ok) {
+              var prUrl = res.data.prUrl || repoUrl + '/pulls';
+              var prNum = res.data.prNumber ? '#' + res.data.prNumber : 'Pull Request';
+              showStatus(
+                'ok',
+                '<strong>Theme submitted!</strong> Opened <a href="' + prUrl.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">' + prNum + '</a> for maintainer 1-click approval. Once merged, it appears in <strong>Sync GitHub</strong> within ~10 seconds.'
+              );
+            } else {
+              var errMsg = (res.data && res.data.error) ? res.data.error : 'Submission failed (HTTP ' + res.status + ').';
+              showStatus('err', errMsg);
+            }
+          })
+          .catch(function () {
+            showStatus('err', 'Network error while contacting the submission relay. Please try again.');
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Theme for Review';
+            if (window.turnstile && turnstileWidgetId !== null) {
+              window.turnstile.reset(turnstileWidgetId);
+              turnstileToken = '';
+            }
+          });
+      });
+
+      decodePrefillFromHash();
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>
