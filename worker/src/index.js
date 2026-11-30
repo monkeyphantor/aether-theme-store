@@ -215,7 +215,7 @@ async function hashIp(ip, salt) {
         .join('');
 }
 
-async function checkAndIncrementRateLimit(ip, env) {
+async function checkRateLimit(ip, env) {
     const maxHour = parseInt(env.MAX_PER_HOUR || '2', 10) || 2;
     const maxDay = parseInt(env.MAX_PER_DAY || '5', 10) || 5;
     const ipHash = await hashIp(ip, env.TURNSTILE_SECRET_KEY || 'aether-salt');
@@ -224,8 +224,8 @@ async function checkAndIncrementRateLimit(ip, env) {
     const dayBucket = Math.floor(now / 86400000);
 
     if (env.RATE_LIMIT_KV) {
-        const hourKey = `rl:h:${ipHash}:${hourBucket}`;
-        const dayKey = `rl:d:${ipHash}:${dayBucket}`;
+        const hourKey = `rl:v2:h:${ipHash}:${hourBucket}`;
+        const dayKey = `rl:v2:d:${ipHash}:${dayBucket}`;
         const [hRaw, dRaw] = await Promise.all([
             env.RATE_LIMIT_KV.get(hourKey),
             env.RATE_LIMIT_KV.get(dayKey),
@@ -238,28 +238,38 @@ async function checkAndIncrementRateLimit(ip, env) {
         if (dCount >= maxDay) {
             return { allowed: false, retryAfter: 86400, reason: `Daily limit reached (max ${maxDay} submissions/day).` };
         }
-        await Promise.all([
-            env.RATE_LIMIT_KV.put(hourKey, String(hCount + 1), { expirationTtl: 3700 }),
-            env.RATE_LIMIT_KV.put(dayKey, String(dCount + 1), { expirationTtl: 86500 }),
-        ]);
-        return { allowed: true };
+        return { allowed: true, state: { mode: 'kv', hourKey, dayKey, hCount, dCount } };
     }
 
     // Fallback: Cloudflare Cache API rate limiter (zero KV setup required)
     const cache = caches.default;
-    const hourReq = new Request(`https://rate-limit.internal/h/${ipHash}/${hourBucket}`);
+    const hourReq = new Request(`https://rate-limit.internal/v2/h/${ipHash}/${hourBucket}`);
     const existing = await cache.match(hourReq);
     const count = existing ? parseInt(await existing.text(), 10) || 0 : 0;
     if (count >= maxHour) {
         return { allowed: false, retryAfter: 3600, reason: `Hourly limit reached (max ${maxHour} submissions/hour).` };
     }
-    await cache.put(
-        hourReq,
-        new Response(String(count + 1), {
-            headers: { 'Cache-Control': 'max-age=3600' },
-        })
-    );
-    return { allowed: true };
+    return { allowed: true, state: { mode: 'cache', hourReq, count } };
+}
+
+async function recordSuccessfulSubmission(rateState, env) {
+    if (!rateState) return;
+    if (rateState.mode === 'kv' && env.RATE_LIMIT_KV) {
+        await Promise.all([
+            env.RATE_LIMIT_KV.put(rateState.hourKey, String(rateState.hCount + 1), { expirationTtl: 3700 }),
+            env.RATE_LIMIT_KV.put(rateState.dayKey, String(rateState.dCount + 1), { expirationTtl: 86500 }),
+        ]);
+        return;
+    }
+    if (rateState.mode === 'cache' && rateState.hourReq) {
+        const cache = caches.default;
+        await cache.put(
+            rateState.hourReq,
+            new Response(String((rateState.count || 0) + 1), {
+                headers: { 'Cache-Control': 'max-age=3600' },
+            })
+        );
+    }
 }
 
 async function verifyTurnstile(token, ip, env) {
@@ -409,8 +419,8 @@ export default {
             return jsonResponse({ ok: false, error: captcha.error }, 403, env, origin);
         }
 
-        // Per-IP rate limit
-        const rate = await checkAndIncrementRateLimit(clientIp, env);
+        // Per-IP rate limit (checked before GitHub calls; only incremented after PR succeeds)
+        const rate = await checkRateLimit(clientIp, env);
         if (!rate.allowed) {
             return jsonResponse(
                 { ok: false, error: rate.reason },
@@ -526,6 +536,8 @@ export default {
         if (!prRes.ok || !prRes.data?.html_url) {
             return jsonResponse({ ok: false, error: `Could not open Pull Request${ghErrorDetail(prRes)}.` }, 502, env, origin);
         }
+
+        await recordSuccessfulSubmission(rate.state, env);
 
         return jsonResponse(
             {
