@@ -1,0 +1,15 @@
+{
+  "id": "mark12",
+  "name": "Mark12",
+  "type": "light",
+  "bg": "#eceff3",
+  "card_bg": "#e4e6e7",
+  "text": "#5e5e7d",
+  "accent": "#ff7a14",
+  "description": "Ready for Lift-Off!",
+  "author": "Aether Community",
+  "tags": [
+    "light",
+    "custom"
+  ]
+}
