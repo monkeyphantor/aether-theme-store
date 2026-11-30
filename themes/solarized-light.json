@@ -1,0 +1,23 @@
+{
+  "id": "solarized-light",
+  "name": "Solarized Light",
+  "type": "light",
+  "bg": "#fdf6e3",
+  "card_bg": "#f5efdc",
+  "text": "#586e75",
+  "accent": "#268bd2",
+  "swatches": [
+    "#fdf6e3",
+    "#eee8d5",
+    "#268bd2",
+    "#586e75"
+  ],
+  "description": "Precision-balanced warm parchment light theme with blue accents.",
+  "author": "Ethan Schoonover",
+  "source": "Theme Store · Solarized",
+  "tags": [
+    "light",
+    "warm",
+    "solarized"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "one-dark",
+  "name": "One Dark",
+  "type": "dark",
+  "bg": "#282c34",
+  "card_bg": "#21252b",
+  "text": "#abb2bf",
+  "accent": "#61afef",
+  "swatches": [
+    "#282c34",
+    "#2c313a",
+    "#61afef",
+    "#abb2bf"
+  ],
+  "description": "Atom-inspired iconic dark theme with balanced cool grays and sky blue.",
+  "author": "Atom / GitHub",
+  "source": "Theme Store · One Dark",
+  "tags": [
+    "dark",
+    "classic",
+    "atom"
+  ]
+}

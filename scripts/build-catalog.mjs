@@ -54,8 +54,8 @@ for (const file of files) {
   if (typeof data.name !== 'string' || data.name.trim().length < 2 || data.name.trim().length > 60) {
     errors.push(`${file}: "name" must be 2-60 characters`);
   }
-  if (data.type !== 'dark' && data.type !== 'light') {
-    errors.push(`${file}: "type" must be "dark" or "light"`);
+  if (data.type !== 'dark' && data.type !== 'light' && data.type !== 'adaptive') {
+    errors.push(`${file}: "type" must be "dark", "light", or "adaptive"`);
   }
 
   for (const key of ['bg', 'card_bg', 'text', 'accent']) {
@@ -78,8 +78,12 @@ for (const file of files) {
         .slice(0, 6)
     : [];
 
+  const swatches = Array.isArray(data.swatches) && data.swatches.length === 4 && data.swatches.every((s) => typeof s === 'string' && HEX_RE.test(s.trim()))
+    ? data.swatches.map((s) => s.trim().toLowerCase())
+    : null;
+
   seenIds.add(id);
-  themes.push({
+  const outTheme = {
     id,
     name: String(data.name || '').trim(),
     type: data.type,
@@ -93,7 +97,9 @@ for (const file of files) {
       ? data.source.trim().slice(0, 80)
       : 'GitHub · aether-theme-store',
     tags,
-  });
+  };
+  if (swatches) outTheme.swatches = swatches;
+  themes.push(outTheme);
 }
 
 if (errors.length > 0) {

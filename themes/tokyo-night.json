@@ -1,0 +1,23 @@
+{
+  "id": "tokyo-night",
+  "name": "Tokyo Night",
+  "type": "dark",
+  "bg": "#1a1b26",
+  "card_bg": "#16161e",
+  "text": "#c0caf5",
+  "accent": "#7aa2f7",
+  "swatches": [
+    "#1a1b26",
+    "#24283b",
+    "#7aa2f7",
+    "#c0caf5"
+  ],
+  "description": "Clean, dark visual studio theme inspired by downtown Tokyo lights.",
+  "author": "Enkia",
+  "source": "Theme Store · Tokyo Night",
+  "tags": [
+    "dark",
+    "blue",
+    "tokyo-night"
+  ]
+}

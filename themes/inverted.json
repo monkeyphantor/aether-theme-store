@@ -1,0 +1,23 @@
+{
+  "id": "inverted",
+  "name": "Inverted",
+  "type": "adaptive",
+  "bg": "#1f2937",
+  "card_bg": "#111827",
+  "text": "#f9fafb",
+  "accent": "#ec4899",
+  "swatches": [
+    "#111827",
+    "#f9fafb",
+    "#06b6d4",
+    "#f43f5e"
+  ],
+  "description": "Inverts the live colors of the current page for crisp contrast.",
+  "author": "Aether Administration",
+  "source": "Theme Store · Adaptive",
+  "tags": [
+    "adaptive",
+    "inverted",
+    "contrast"
+  ]
+}

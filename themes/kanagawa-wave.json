@@ -1,0 +1,23 @@
+{
+  "id": "kanagawa-wave",
+  "name": "Kanagawa Wave",
+  "type": "dark",
+  "bg": "#1f1f28",
+  "card_bg": "#16161d",
+  "text": "#dcd7ba",
+  "accent": "#7e9cd8",
+  "swatches": [
+    "#1f1f28",
+    "#2a2a37",
+    "#7e9cd8",
+    "#dcd7ba"
+  ],
+  "description": "Japanese-inspired dark theme with muted ink tones and wave blue.",
+  "author": "rebelot",
+  "source": "Theme Store · Kanagawa",
+  "tags": [
+    "dark",
+    "ink",
+    "kanagawa"
+  ]
+}

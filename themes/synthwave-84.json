@@ -1,0 +1,23 @@
+{
+  "id": "synthwave-84",
+  "name": "Synthwave '84",
+  "type": "dark",
+  "bg": "#262335",
+  "card_bg": "#1f1b2e",
+  "text": "#f4eeff",
+  "accent": "#ff7edb",
+  "swatches": [
+    "#262335",
+    "#34294f",
+    "#ff7edb",
+    "#36f9f6"
+  ],
+  "description": "Retro-futuristic neon dark theme with glowing pink and cyan.",
+  "author": "Robb Owen",
+  "source": "Theme Store · SynthWave '84",
+  "tags": [
+    "dark",
+    "neon",
+    "retro"
+  ]
+}

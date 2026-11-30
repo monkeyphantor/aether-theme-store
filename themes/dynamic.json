@@ -1,0 +1,23 @@
+{
+  "id": "dynamic",
+  "name": "Dynamic",
+  "type": "adaptive",
+  "bg": "#1e293b",
+  "card_bg": "#0f172a",
+  "text": "#f8fafc",
+  "accent": "#6366f1",
+  "swatches": [
+    "#38bdf8",
+    "#818cf8",
+    "#f472b6",
+    "#fbbf24"
+  ],
+  "description": "Adapts live to the dominant and accent colors visible on the page while scrolling.",
+  "author": "Aether Administration",
+  "source": "Theme Store · Adaptive",
+  "tags": [
+    "adaptive",
+    "dynamic",
+    "live"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "gruvbox-dark",
+  "name": "Gruvbox Dark",
+  "type": "dark",
+  "bg": "#282828",
+  "card_bg": "#1d2021",
+  "text": "#ebdbb2",
+  "accent": "#d79921",
+  "swatches": [
+    "#282828",
+    "#3c3836",
+    "#d79921",
+    "#ebdbb2"
+  ],
+  "description": "Retro warm dark theme with earthy contrast and golden accents.",
+  "author": "Pavel Pertsev",
+  "source": "Theme Store · Gruvbox",
+  "tags": [
+    "dark",
+    "warm",
+    "retro"
+  ]
+}

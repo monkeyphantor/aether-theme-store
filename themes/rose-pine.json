@@ -1,0 +1,23 @@
+{
+  "id": "rose-pine",
+  "name": "Rose Pine",
+  "type": "dark",
+  "bg": "#191724",
+  "card_bg": "#1f1d2e",
+  "text": "#e0def4",
+  "accent": "#c4a7e7",
+  "swatches": [
+    "#191724",
+    "#26233a",
+    "#c4a7e7",
+    "#e0def4"
+  ],
+  "description": "All-natural pine-inspired dark theme with soft iris and rose accents.",
+  "author": "Rosé Pine",
+  "source": "Theme Store · rosepinetheme.com",
+  "tags": [
+    "dark",
+    "soft",
+    "rose-pine"
+  ]
+}

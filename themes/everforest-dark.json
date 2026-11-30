@@ -1,0 +1,23 @@
+{
+  "id": "everforest-dark",
+  "name": "Everforest Dark",
+  "type": "dark",
+  "bg": "#2d353b",
+  "card_bg": "#232a2e",
+  "text": "#d3c6aa",
+  "accent": "#a7c080",
+  "swatches": [
+    "#2d353b",
+    "#343f44",
+    "#a7c080",
+    "#d3c6aa"
+  ],
+  "description": "Comfortable green-toned dark theme inspired by calm forest canopies.",
+  "author": "Sainnhe Park",
+  "source": "Theme Store · Everforest",
+  "tags": [
+    "dark",
+    "green",
+    "nature"
+  ]
+}

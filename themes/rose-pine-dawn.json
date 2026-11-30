@@ -1,0 +1,23 @@
+{
+  "id": "rose-pine-dawn",
+  "name": "Rose Pine Dawn",
+  "type": "light",
+  "bg": "#faf4ed",
+  "card_bg": "#fffaf3",
+  "text": "#575279",
+  "accent": "#907aa9",
+  "swatches": [
+    "#faf4ed",
+    "#f2e9e1",
+    "#907aa9",
+    "#575279"
+  ],
+  "description": "Soft, warm light theme with muted rose and iris accents.",
+  "author": "Rosé Pine",
+  "source": "Theme Store · rosepinetheme.com",
+  "tags": [
+    "light",
+    "warm",
+    "rose-pine"
+  ]
+}

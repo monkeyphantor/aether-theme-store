@@ -1,0 +1,23 @@
+{
+  "id": "monokai-pro",
+  "name": "Monokai Pro",
+  "type": "dark",
+  "bg": "#2d2a2e",
+  "card_bg": "#221f22",
+  "text": "#fcfcfa",
+  "accent": "#ffd866",
+  "swatches": [
+    "#2d2a2e",
+    "#403e41",
+    "#ffd866",
+    "#ff6188"
+  ],
+  "description": "Iconic charcoal palette with crisp warm gold and coral accents.",
+  "author": "Wimer Hazenberg",
+  "source": "Theme Store · Monokai Pro",
+  "tags": [
+    "dark",
+    "gold",
+    "monokai"
+  ]
+}

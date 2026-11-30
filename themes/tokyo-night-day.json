@@ -1,0 +1,23 @@
+{
+  "id": "tokyo-night-day",
+  "name": "Tokyo Night Day",
+  "type": "light",
+  "bg": "#e1e2e7",
+  "card_bg": "#eceef3",
+  "text": "#374151",
+  "accent": "#2e7de9",
+  "swatches": [
+    "#e1e2e7",
+    "#d5d6db",
+    "#2e7de9",
+    "#3760bf"
+  ],
+  "description": "Crisp daylight counterpart to Tokyo Night with cobalt accents.",
+  "author": "Enkia",
+  "source": "Theme Store · Tokyo Night",
+  "tags": [
+    "light",
+    "blue",
+    "tokyo-night"
+  ]
+}

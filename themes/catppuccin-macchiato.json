@@ -1,0 +1,23 @@
+{
+  "id": "catppuccin-macchiato",
+  "name": "Catppuccin Macchiato",
+  "type": "dark",
+  "bg": "#24273a",
+  "card_bg": "#1e2030",
+  "text": "#cad3f5",
+  "accent": "#8aadf4",
+  "swatches": [
+    "#24273a",
+    "#363a4f",
+    "#c6a0f6",
+    "#cad3f5"
+  ],
+  "description": "Medium dark soothing pastel theme from the Catppuccin palette family.",
+  "author": "Catppuccin",
+  "source": "Theme Store · catppuccin.com",
+  "tags": [
+    "dark",
+    "pastel",
+    "catppuccin"
+  ]
+}

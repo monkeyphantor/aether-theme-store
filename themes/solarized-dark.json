@@ -1,0 +1,23 @@
+{
+  "id": "solarized-dark",
+  "name": "Solarized Dark",
+  "type": "dark",
+  "bg": "#002b36",
+  "card_bg": "#001f27",
+  "text": "#93a1a1",
+  "accent": "#268bd2",
+  "swatches": [
+    "#002b36",
+    "#073642",
+    "#268bd2",
+    "#93a1a1"
+  ],
+  "description": "Precision-balanced dark theme with deep teal base and blue accents.",
+  "author": "Ethan Schoonover",
+  "source": "Theme Store · Solarized",
+  "tags": [
+    "dark",
+    "teal",
+    "solarized"
+  ]
+}

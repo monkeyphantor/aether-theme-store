@@ -1,0 +1,23 @@
+{
+  "id": "contrast",
+  "name": "Contrast",
+  "type": "adaptive",
+  "bg": "#09090b",
+  "card_bg": "#18181b",
+  "text": "#ffffff",
+  "accent": "#3b82f6",
+  "swatches": [
+    "#09090b",
+    "#ffffff",
+    "#18181b",
+    "#e4e4e7"
+  ],
+  "description": "Switches automatically to Black on light pages and White on dark pages.",
+  "author": "Aether Administration",
+  "source": "Theme Store · Adaptive",
+  "tags": [
+    "adaptive",
+    "contrast",
+    "high-contrast"
+  ]
+}

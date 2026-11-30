@@ -1,0 +1,23 @@
+{
+  "id": "catppuccin-frappe",
+  "name": "Catppuccin Frappé",
+  "type": "dark",
+  "bg": "#303446",
+  "card_bg": "#292c3c",
+  "text": "#c6d0f5",
+  "accent": "#85c1dc",
+  "swatches": [
+    "#303446",
+    "#414559",
+    "#ca9ee6",
+    "#c6d0f5"
+  ],
+  "description": "Low-contrast dark pastel theme from the Catppuccin palette family.",
+  "author": "Catppuccin",
+  "source": "Theme Store · catppuccin.com",
+  "tags": [
+    "dark",
+    "pastel",
+    "catppuccin"
+  ]
+}

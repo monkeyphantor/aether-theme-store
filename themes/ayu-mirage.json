@@ -1,0 +1,23 @@
+{
+  "id": "ayu-mirage",
+  "name": "Ayu Mirage",
+  "type": "dark",
+  "bg": "#1f2430",
+  "card_bg": "#191e2a",
+  "text": "#cbccc6",
+  "accent": "#ffcc66",
+  "swatches": [
+    "#1f2430",
+    "#272d38",
+    "#ffcc66",
+    "#cbccc6"
+  ],
+  "description": "Sleek warm-slate dark theme with golden amber highlights.",
+  "author": "Ike Ku",
+  "source": "Theme Store · Ayu",
+  "tags": [
+    "dark",
+    "amber",
+    "ayu"
+  ]
+}

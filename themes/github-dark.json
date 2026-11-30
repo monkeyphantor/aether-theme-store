@@ -1,0 +1,23 @@
+{
+  "id": "github-dark",
+  "name": "GitHub Dark",
+  "type": "dark",
+  "bg": "#0d1117",
+  "card_bg": "#010409",
+  "text": "#c9d1d9",
+  "accent": "#58a6ff",
+  "swatches": [
+    "#0d1117",
+    "#161b22",
+    "#58a6ff",
+    "#e6edf3"
+  ],
+  "description": "Official GitHub Primer dark colorway with crisp charcoal surfaces.",
+  "author": "GitHub Primer",
+  "source": "Theme Store · primer.style",
+  "tags": [
+    "dark",
+    "github",
+    "minimal"
+  ]
+}

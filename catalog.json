@@ -40,6 +40,98 @@
       ]
     },
     {
+      "id": "ayu-mirage",
+      "name": "Ayu Mirage",
+      "type": "dark",
+      "bg": "#1f2430",
+      "card_bg": "#191e2a",
+      "text": "#cbccc6",
+      "accent": "#ffcc66",
+      "description": "Sleek warm-slate dark theme with golden amber highlights.",
+      "author": "Ike Ku",
+      "source": "Theme Store · Ayu",
+      "tags": [
+        "dark",
+        "amber",
+        "ayu"
+      ],
+      "swatches": [
+        "#1f2430",
+        "#272d38",
+        "#ffcc66",
+        "#cbccc6"
+      ]
+    },
+    {
+      "id": "catppuccin-frappe",
+      "name": "Catppuccin Frappé",
+      "type": "dark",
+      "bg": "#303446",
+      "card_bg": "#292c3c",
+      "text": "#c6d0f5",
+      "accent": "#85c1dc",
+      "description": "Low-contrast dark pastel theme from the Catppuccin palette family.",
+      "author": "Catppuccin",
+      "source": "Theme Store · catppuccin.com",
+      "tags": [
+        "dark",
+        "pastel",
+        "catppuccin"
+      ],
+      "swatches": [
+        "#303446",
+        "#414559",
+        "#ca9ee6",
+        "#c6d0f5"
+      ]
+    },
+    {
+      "id": "catppuccin-macchiato",
+      "name": "Catppuccin Macchiato",
+      "type": "dark",
+      "bg": "#24273a",
+      "card_bg": "#1e2030",
+      "text": "#cad3f5",
+      "accent": "#8aadf4",
+      "description": "Medium dark soothing pastel theme from the Catppuccin palette family.",
+      "author": "Catppuccin",
+      "source": "Theme Store · catppuccin.com",
+      "tags": [
+        "dark",
+        "pastel",
+        "catppuccin"
+      ],
+      "swatches": [
+        "#24273a",
+        "#363a4f",
+        "#c6a0f6",
+        "#cad3f5"
+      ]
+    },
+    {
+      "id": "contrast",
+      "name": "Contrast",
+      "type": "adaptive",
+      "bg": "#09090b",
+      "card_bg": "#18181b",
+      "text": "#ffffff",
+      "accent": "#3b82f6",
+      "description": "Switches automatically to Black on light pages and White on dark pages.",
+      "author": "Aether Administration",
+      "source": "Theme Store · Adaptive",
+      "tags": [
+        "adaptive",
+        "contrast",
+        "high-contrast"
+      ],
+      "swatches": [
+        "#09090b",
+        "#ffffff",
+        "#18181b",
+        "#e4e4e7"
+      ]
+    },
+    {
       "id": "cyber-lime",
       "name": "Cyber Lime",
       "type": "dark",
@@ -74,6 +166,52 @@
       ]
     },
     {
+      "id": "dracula",
+      "name": "Dracula",
+      "type": "dark",
+      "bg": "#282a36",
+      "card_bg": "#21222c",
+      "text": "#f8f8f2",
+      "accent": "#bd93f9",
+      "description": "High-contrast gothic dark theme with vibrant violet accents.",
+      "author": "Zeno Rocha",
+      "source": "Theme Store · draculatheme.com",
+      "tags": [
+        "dark",
+        "purple",
+        "dracula"
+      ],
+      "swatches": [
+        "#282a36",
+        "#343746",
+        "#bd93f9",
+        "#f8f8f2"
+      ]
+    },
+    {
+      "id": "dynamic",
+      "name": "Dynamic",
+      "type": "adaptive",
+      "bg": "#1e293b",
+      "card_bg": "#0f172a",
+      "text": "#f8fafc",
+      "accent": "#6366f1",
+      "description": "Adapts live to the dominant and accent colors visible on the page while scrolling.",
+      "author": "Aether Administration",
+      "source": "Theme Store · Adaptive",
+      "tags": [
+        "adaptive",
+        "dynamic",
+        "live"
+      ],
+      "swatches": [
+        "#38bdf8",
+        "#818cf8",
+        "#f472b6",
+        "#fbbf24"
+      ]
+    },
+    {
       "id": "emerald-canopy",
       "name": "Emerald Canopy",
       "type": "dark",
@@ -105,6 +243,144 @@
         "warm",
         "cozy",
         "coffee"
+      ]
+    },
+    {
+      "id": "everforest-dark",
+      "name": "Everforest Dark",
+      "type": "dark",
+      "bg": "#2d353b",
+      "card_bg": "#232a2e",
+      "text": "#d3c6aa",
+      "accent": "#a7c080",
+      "description": "Comfortable green-toned dark theme inspired by calm forest canopies.",
+      "author": "Sainnhe Park",
+      "source": "Theme Store · Everforest",
+      "tags": [
+        "dark",
+        "green",
+        "nature"
+      ],
+      "swatches": [
+        "#2d353b",
+        "#343f44",
+        "#a7c080",
+        "#d3c6aa"
+      ]
+    },
+    {
+      "id": "github-dark",
+      "name": "GitHub Dark",
+      "type": "dark",
+      "bg": "#0d1117",
+      "card_bg": "#010409",
+      "text": "#c9d1d9",
+      "accent": "#58a6ff",
+      "description": "Official GitHub Primer dark colorway with crisp charcoal surfaces.",
+      "author": "GitHub Primer",
+      "source": "Theme Store · primer.style",
+      "tags": [
+        "dark",
+        "github",
+        "minimal"
+      ],
+      "swatches": [
+        "#0d1117",
+        "#161b22",
+        "#58a6ff",
+        "#e6edf3"
+      ]
+    },
+    {
+      "id": "github-light",
+      "name": "GitHub Light",
+      "type": "light",
+      "bg": "#ffffff",
+      "card_bg": "#f6f8fa",
+      "text": "#24292f",
+      "accent": "#0969da",
+      "description": "Official GitHub Primer light colorway with clean white surfaces.",
+      "author": "GitHub Primer",
+      "source": "Theme Store · primer.style",
+      "tags": [
+        "light",
+        "github",
+        "minimal"
+      ],
+      "swatches": [
+        "#ffffff",
+        "#f6f8fa",
+        "#0969da",
+        "#1f2328"
+      ]
+    },
+    {
+      "id": "gruvbox-dark",
+      "name": "Gruvbox Dark",
+      "type": "dark",
+      "bg": "#282828",
+      "card_bg": "#1d2021",
+      "text": "#ebdbb2",
+      "accent": "#d79921",
+      "description": "Retro warm dark theme with earthy contrast and golden accents.",
+      "author": "Pavel Pertsev",
+      "source": "Theme Store · Gruvbox",
+      "tags": [
+        "dark",
+        "warm",
+        "retro"
+      ],
+      "swatches": [
+        "#282828",
+        "#3c3836",
+        "#d79921",
+        "#ebdbb2"
+      ]
+    },
+    {
+      "id": "inverted",
+      "name": "Inverted",
+      "type": "adaptive",
+      "bg": "#1f2937",
+      "card_bg": "#111827",
+      "text": "#f9fafb",
+      "accent": "#ec4899",
+      "description": "Inverts the live colors of the current page for crisp contrast.",
+      "author": "Aether Administration",
+      "source": "Theme Store · Adaptive",
+      "tags": [
+        "adaptive",
+        "inverted",
+        "contrast"
+      ],
+      "swatches": [
+        "#111827",
+        "#f9fafb",
+        "#06b6d4",
+        "#f43f5e"
+      ]
+    },
+    {
+      "id": "kanagawa-wave",
+      "name": "Kanagawa Wave",
+      "type": "dark",
+      "bg": "#1f1f28",
+      "card_bg": "#16161d",
+      "text": "#dcd7ba",
+      "accent": "#7e9cd8",
+      "description": "Japanese-inspired dark theme with muted ink tones and wave blue.",
+      "author": "rebelot",
+      "source": "Theme Store · Kanagawa",
+      "tags": [
+        "dark",
+        "ink",
+        "kanagawa"
+      ],
+      "swatches": [
+        "#1f1f28",
+        "#2a2a37",
+        "#7e9cd8",
+        "#dcd7ba"
       ]
     },
     {
@@ -159,6 +435,29 @@
       ]
     },
     {
+      "id": "monokai-pro",
+      "name": "Monokai Pro",
+      "type": "dark",
+      "bg": "#2d2a2e",
+      "card_bg": "#221f22",
+      "text": "#fcfcfa",
+      "accent": "#ffd866",
+      "description": "Iconic charcoal palette with crisp warm gold and coral accents.",
+      "author": "Wimer Hazenberg",
+      "source": "Theme Store · Monokai Pro",
+      "tags": [
+        "dark",
+        "gold",
+        "monokai"
+      ],
+      "swatches": [
+        "#2d2a2e",
+        "#403e41",
+        "#ffd866",
+        "#ff6188"
+      ]
+    },
+    {
       "id": "neon",
       "name": "Neon",
       "type": "dark",
@@ -172,6 +471,29 @@
       "tags": [
         "dark",
         "custom"
+      ]
+    },
+    {
+      "id": "nord",
+      "name": "Nord",
+      "type": "dark",
+      "bg": "#2e3440",
+      "card_bg": "#242933",
+      "text": "#eceff4",
+      "accent": "#88c0d0",
+      "description": "Arctic, north-bluish clean palette crafted for calm focus.",
+      "author": "Arctic Ice Studio",
+      "source": "Theme Store · nordtheme.com",
+      "tags": [
+        "dark",
+        "arctic",
+        "nord"
+      ],
+      "swatches": [
+        "#2e3440",
+        "#3b4252",
+        "#88c0d0",
+        "#eceff4"
       ]
     },
     {
@@ -209,6 +531,29 @@
       ]
     },
     {
+      "id": "one-dark",
+      "name": "One Dark",
+      "type": "dark",
+      "bg": "#282c34",
+      "card_bg": "#21252b",
+      "text": "#abb2bf",
+      "accent": "#61afef",
+      "description": "Atom-inspired iconic dark theme with balanced cool grays and sky blue.",
+      "author": "Atom / GitHub",
+      "source": "Theme Store · One Dark",
+      "tags": [
+        "dark",
+        "classic",
+        "atom"
+      ],
+      "swatches": [
+        "#282c34",
+        "#2c313a",
+        "#61afef",
+        "#abb2bf"
+      ]
+    },
+    {
       "id": "paper-ink",
       "name": "Paper & Ink",
       "type": "light",
@@ -223,6 +568,52 @@
         "editorial",
         "reading",
         "classic"
+      ]
+    },
+    {
+      "id": "rose-pine-dawn",
+      "name": "Rose Pine Dawn",
+      "type": "light",
+      "bg": "#faf4ed",
+      "card_bg": "#fffaf3",
+      "text": "#575279",
+      "accent": "#907aa9",
+      "description": "Soft, warm light theme with muted rose and iris accents.",
+      "author": "Rosé Pine",
+      "source": "Theme Store · rosepinetheme.com",
+      "tags": [
+        "light",
+        "warm",
+        "rose-pine"
+      ],
+      "swatches": [
+        "#faf4ed",
+        "#f2e9e1",
+        "#907aa9",
+        "#575279"
+      ]
+    },
+    {
+      "id": "rose-pine",
+      "name": "Rose Pine",
+      "type": "dark",
+      "bg": "#191724",
+      "card_bg": "#1f1d2e",
+      "text": "#e0def4",
+      "accent": "#c4a7e7",
+      "description": "All-natural pine-inspired dark theme with soft iris and rose accents.",
+      "author": "Rosé Pine",
+      "source": "Theme Store · rosepinetheme.com",
+      "tags": [
+        "dark",
+        "soft",
+        "rose-pine"
+      ],
+      "swatches": [
+        "#191724",
+        "#26233a",
+        "#c4a7e7",
+        "#e0def4"
       ]
     },
     {
@@ -243,6 +634,52 @@
       ]
     },
     {
+      "id": "solarized-dark",
+      "name": "Solarized Dark",
+      "type": "dark",
+      "bg": "#002b36",
+      "card_bg": "#001f27",
+      "text": "#93a1a1",
+      "accent": "#268bd2",
+      "description": "Precision-balanced dark theme with deep teal base and blue accents.",
+      "author": "Ethan Schoonover",
+      "source": "Theme Store · Solarized",
+      "tags": [
+        "dark",
+        "teal",
+        "solarized"
+      ],
+      "swatches": [
+        "#002b36",
+        "#073642",
+        "#268bd2",
+        "#93a1a1"
+      ]
+    },
+    {
+      "id": "solarized-light",
+      "name": "Solarized Light",
+      "type": "light",
+      "bg": "#fdf6e3",
+      "card_bg": "#f5efdc",
+      "text": "#586e75",
+      "accent": "#268bd2",
+      "description": "Precision-balanced warm parchment light theme with blue accents.",
+      "author": "Ethan Schoonover",
+      "source": "Theme Store · Solarized",
+      "tags": [
+        "light",
+        "warm",
+        "solarized"
+      ],
+      "swatches": [
+        "#fdf6e3",
+        "#eee8d5",
+        "#268bd2",
+        "#586e75"
+      ]
+    },
+    {
       "id": "sunset-terracotta",
       "name": "Sunset Terracotta",
       "type": "light",
@@ -257,6 +694,75 @@
         "warm",
         "earthy",
         "orange"
+      ]
+    },
+    {
+      "id": "synthwave-84",
+      "name": "Synthwave '84",
+      "type": "dark",
+      "bg": "#262335",
+      "card_bg": "#1f1b2e",
+      "text": "#f4eeff",
+      "accent": "#ff7edb",
+      "description": "Retro-futuristic neon dark theme with glowing pink and cyan.",
+      "author": "Robb Owen",
+      "source": "Theme Store · SynthWave '84",
+      "tags": [
+        "dark",
+        "neon",
+        "retro"
+      ],
+      "swatches": [
+        "#262335",
+        "#34294f",
+        "#ff7edb",
+        "#36f9f6"
+      ]
+    },
+    {
+      "id": "tokyo-night-day",
+      "name": "Tokyo Night Day",
+      "type": "light",
+      "bg": "#e1e2e7",
+      "card_bg": "#eceef3",
+      "text": "#374151",
+      "accent": "#2e7de9",
+      "description": "Crisp daylight counterpart to Tokyo Night with cobalt accents.",
+      "author": "Enkia",
+      "source": "Theme Store · Tokyo Night",
+      "tags": [
+        "light",
+        "blue",
+        "tokyo-night"
+      ],
+      "swatches": [
+        "#e1e2e7",
+        "#d5d6db",
+        "#2e7de9",
+        "#3760bf"
+      ]
+    },
+    {
+      "id": "tokyo-night",
+      "name": "Tokyo Night",
+      "type": "dark",
+      "bg": "#1a1b26",
+      "card_bg": "#16161e",
+      "text": "#c0caf5",
+      "accent": "#7aa2f7",
+      "description": "Clean, dark visual studio theme inspired by downtown Tokyo lights.",
+      "author": "Enkia",
+      "source": "Theme Store · Tokyo Night",
+      "tags": [
+        "dark",
+        "blue",
+        "tokyo-night"
+      ],
+      "swatches": [
+        "#1a1b26",
+        "#24283b",
+        "#7aa2f7",
+        "#c0caf5"
       ]
     }
   ]

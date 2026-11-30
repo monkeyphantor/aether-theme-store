@@ -1,0 +1,23 @@
+{
+  "id": "github-light",
+  "name": "GitHub Light",
+  "type": "light",
+  "bg": "#ffffff",
+  "card_bg": "#f6f8fa",
+  "text": "#24292f",
+  "accent": "#0969da",
+  "swatches": [
+    "#ffffff",
+    "#f6f8fa",
+    "#0969da",
+    "#1f2328"
+  ],
+  "description": "Official GitHub Primer light colorway with clean white surfaces.",
+  "author": "GitHub Primer",
+  "source": "Theme Store · primer.style",
+  "tags": [
+    "light",
+    "github",
+    "minimal"
+  ]
+}

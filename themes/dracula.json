@@ -1,0 +1,23 @@
+{
+  "id": "dracula",
+  "name": "Dracula",
+  "type": "dark",
+  "bg": "#282a36",
+  "card_bg": "#21222c",
+  "text": "#f8f8f2",
+  "accent": "#bd93f9",
+  "swatches": [
+    "#282a36",
+    "#343746",
+    "#bd93f9",
+    "#f8f8f2"
+  ],
+  "description": "High-contrast gothic dark theme with vibrant violet accents.",
+  "author": "Zeno Rocha",
+  "source": "Theme Store · draculatheme.com",
+  "tags": [
+    "dark",
+    "purple",
+    "dracula"
+  ]
+}
