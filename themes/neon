@@ -1,0 +1,15 @@
+{
+  "id": "neon",
+  "name": "Neon",
+  "type": "dark",
+  "bg": "#172719",
+  "card_bg": "#233926",
+  "text": "#e6efe7",
+  "accent": "#5cff72",
+  "description": "Benutzerdefiniertes Theme",
+  "author": "Eigene",
+  "tags": [
+    "dark",
+    "custom"
+  ]
+}
