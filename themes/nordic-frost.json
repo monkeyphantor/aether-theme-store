@@ -1,0 +1,17 @@
+{
+  "id": "nordic-frost",
+  "name": "Nordic Frost",
+  "type": "light",
+  "bg": "#f2f6fa",
+  "card_bg": "#e4edf5",
+  "text": "#1e2e3e",
+  "accent": "#0284c7",
+  "description": "Crisp glacial white canvas accented by clean Scandinavian fjord azure.",
+  "author": "Aether Studio",
+  "source": "GitHub · aether-theme-store",
+  "tags": [
+    "arctic",
+    "clean",
+    "blue"
+  ]
+}

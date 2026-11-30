@@ -1,0 +1,17 @@
+{
+  "id": "obsidian-gold",
+  "name": "Obsidian Gold",
+  "type": "dark",
+  "bg": "#121214",
+  "card_bg": "#1c1c20",
+  "text": "#f3efe6",
+  "accent": "#e5b857",
+  "description": "Matte volcanic onyx paired with refined brushed champagne gold controls.",
+  "author": "Aether Studio",
+  "source": "GitHub · aether-theme-store",
+  "tags": [
+    "luxury",
+    "warm",
+    "gold"
+  ]
+}

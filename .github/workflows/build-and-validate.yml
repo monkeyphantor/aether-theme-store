@@ -1,0 +1,43 @@
+name: Validate & Build Theme Catalog
+
+on:
+  pull_request:
+    paths:
+      - 'themes/**'
+      - 'scripts/**'
+  push:
+    branches: [main]
+    paths:
+      - 'themes/**'
+      - 'scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate all theme definitions
+        run: node scripts/build-catalog.mjs --check
+
+      - name: Rebuild catalog.json on main
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        run: |
+          node scripts/build-catalog.mjs
+          if ! git diff --quiet catalog.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add catalog.json
+            git commit -m "chore(catalog): auto-rebuild catalog.json [skip ci]"
+            git push
+          fi

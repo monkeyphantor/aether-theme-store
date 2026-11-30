@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "catalog_name": "Aether Community Theme Store",
+  "description": "Official public theme catalog for Aether Administration. Add a theme JSON file under themes/ to publish automatically.",
+  "repository": "https://github.com/monkeyphantor/aether-theme-store",
+  "updated_at": "2026-11-30",
+  "themes": [
+    {
+      "id": "aether-nebula",
+      "name": "Aether Nebula",
+      "type": "dark",
+      "bg": "#111322",
+      "card_bg": "#1a1d34",
+      "text": "#e6ebff",
+      "accent": "#8b5cf6",
+      "description": "Deep cosmic indigo workspace illuminated with luminous ultraviolet accents.",
+      "author": "Aether Studio",
+      "source": "GitHub · aether-theme-store",
+      "tags": [
+        "cosmic",
+        "purple",
+        "high-clarity"
+      ]
+    },
+    {
+      "id": "arctic-aurora",
+      "name": "Arctic Aurora",
+      "type": "dark",
+      "bg": "#0b1622",
+      "card_bg": "#122335",
+      "text": "#e2f5ff",
+      "accent": "#2dd4bf",
+      "description": "Polar night sky illuminated by luminous northern-lights teal highlights.",
+      "author": "Aether Studio",
+      "source": "GitHub · Online Store",
+      "tags": [
+        "aurora",
+        "teal",
+        "night"
+      ]
+    },
+    {
+      "id": "cyber-lime",
+      "name": "Cyber Lime",
+      "type": "dark",
+      "bg": "#101412",
+      "card_bg": "#18201c",
+      "text": "#ecf7ef",
+      "accent": "#a3e635",
+      "description": "High-contrast carbon terminal palette with electric acid-lime controls.",
+      "author": "Aether Studio",
+      "source": "GitHub · Online Store",
+      "tags": [
+        "terminal",
+        "green",
+        "neon"
+      ]
+    },
+    {
+      "id": "cyber-sakura",
+      "name": "Cyber Sakura",
+      "type": "dark",
+      "bg": "#1a1423",
+      "card_bg": "#261d33",
+      "text": "#fae8f3",
+      "accent": "#f472b6",
+      "description": "Midnight twilight plum lit with soft electric cherry-blossom pink highlights.",
+      "author": "Aether Studio",
+      "source": "GitHub · aether-theme-store",
+      "tags": [
+        "neon",
+        "pink",
+        "vivid"
+      ]
+    },
+    {
+      "id": "emerald-canopy",
+      "name": "Emerald Canopy",
+      "type": "dark",
+      "bg": "#0f1c18",
+      "card_bg": "#162923",
+      "text": "#dff5ec",
+      "accent": "#34d399",
+      "description": "Deep rainforest evergreens illuminated by crisp glowing jade highlights.",
+      "author": "Aether Studio",
+      "source": "GitHub · aether-theme-store",
+      "tags": [
+        "forest",
+        "green",
+        "focus"
+      ]
+    },
+    {
+      "id": "espresso-crema",
+      "name": "Espresso Crema",
+      "type": "dark",
+      "bg": "#1c1715",
+      "card_bg": "#28201d",
+      "text": "#f2e7dc",
+      "accent": "#d99252",
+      "description": "Warm roasted espresso browns with smooth toasted caramel and cream legibility.",
+      "author": "Aether Studio",
+      "source": "GitHub · aether-theme-store",
+      "tags": [
+        "warm",
+        "cozy",
+        "coffee"
+      ]
+    },
+    {
+      "id": "lavender-mist",
+      "name": "Lavender Mist",
+      "type": "light",
+      "bg": "#f6f3fc",
+      "card_bg": "#ebe5f7",
+      "text": "#2e2640",
+      "accent": "#7c3aed",
+      "description": "Airy pastel lilac canvas paired with crisp royal amethyst accents.",
+      "author": "Aether Studio",
+      "source": "GitHub · Online Store",
+      "tags": [
+        "light",
+        "purple",
+        "pastel"
+      ]
+    },
+    {
+      "id": "matcha-zen",
+      "name": "Matcha Zen",
+      "type": "light",
+      "bg": "#f4f6f0",
+      "card_bg": "#e9eee1",
+      "text": "#2c3629",
+      "accent": "#4d7c4f",
+      "description": "Calm Japanese green-tea parchment tones balanced with organic matcha leaf highlights.",
+      "author": "Aether Studio",
+      "source": "GitHub · aether-theme-store",
+      "tags": [
+        "nature",
+        "minimal",
+        "green"
+      ]
+    },
+    {
+      "id": "midnight-cobalt",
+      "name": "Midnight Cobalt",
+      "type": "dark",
+      "bg": "#0c1424",
+      "card_bg": "#132038",
+      "text": "#e2ecff",
+      "accent": "#38bdf8",
+      "description": "High-clarity instrument-cockpit navy engineered for long editing sessions.",
+      "author": "Aether Studio",
+      "source": "GitHub · aether-theme-store",
+      "tags": [
+        "blue",
+        "pro",
+        "high-contrast"
+      ]
+    },
+    {
+      "id": "nordic-frost",
+      "name": "Nordic Frost",
+      "type": "light",
+      "bg": "#f2f6fa",
+      "card_bg": "#e4edf5",
+      "text": "#1e2e3e",
+      "accent": "#0284c7",
+      "description": "Crisp glacial white canvas accented by clean Scandinavian fjord azure.",
+      "author": "Aether Studio",
+      "source": "GitHub · aether-theme-store",
+      "tags": [
+        "arctic",
+        "clean",
+        "blue"
+      ]
+    },
+    {
+      "id": "obsidian-gold",
+      "name": "Obsidian Gold",
+      "type": "dark",
+      "bg": "#121214",
+      "card_bg": "#1c1c20",
+      "text": "#f3efe6",
+      "accent": "#e5b857",
+      "description": "Matte volcanic onyx paired with refined brushed champagne gold controls.",
+      "author": "Aether Studio",
+      "source": "GitHub · aether-theme-store",
+      "tags": [
+        "luxury",
+        "warm",
+        "gold"
+      ]
+    },
+    {
+      "id": "paper-ink",
+      "name": "Paper & Ink",
+      "type": "light",
+      "bg": "#fbf9f5",
+      "card_bg": "#f1ece2",
+      "text": "#1f242c",
+      "accent": "#2563eb",
+      "description": "Editorial cotton paper surface with crisp fountain-pen cobalt accents.",
+      "author": "Aether Studio",
+      "source": "GitHub · aether-theme-store",
+      "tags": [
+        "editorial",
+        "reading",
+        "classic"
+      ]
+    },
+    {
+      "id": "solar-flare",
+      "name": "Solar Flare",
+      "type": "dark",
+      "bg": "#181014",
+      "card_bg": "#25171d",
+      "text": "#fdece8",
+      "accent": "#ff6b35",
+      "description": "Volcanic twilight workspace energized by glowing ember-orange accents.",
+      "author": "Aether Studio",
+      "source": "GitHub · Online Store",
+      "tags": [
+        "warm",
+        "orange",
+        "vivid"
+      ]
+    },
+    {
+      "id": "sunset-terracotta",
+      "name": "Sunset Terracotta",
+      "type": "light",
+      "bg": "#fbf4ee",
+      "card_bg": "#f2e4d8",
+      "text": "#3a251c",
+      "accent": "#d95d39",
+      "description": "Sun-warmed Mediterranean limestone paired with lively terracotta clay accents.",
+      "author": "Aether Studio",
+      "source": "GitHub · aether-theme-store",
+      "tags": [
+        "warm",
+        "earthy",
+        "orange"
+      ]
+    }
+  ]
+}

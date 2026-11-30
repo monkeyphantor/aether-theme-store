@@ -1,0 +1,17 @@
+{
+  "id": "midnight-cobalt",
+  "name": "Midnight Cobalt",
+  "type": "dark",
+  "bg": "#0c1424",
+  "card_bg": "#132038",
+  "text": "#e2ecff",
+  "accent": "#38bdf8",
+  "description": "High-clarity instrument-cockpit navy engineered for long editing sessions.",
+  "author": "Aether Studio",
+  "source": "GitHub · aether-theme-store",
+  "tags": [
+    "blue",
+    "pro",
+    "high-contrast"
+  ]
+}

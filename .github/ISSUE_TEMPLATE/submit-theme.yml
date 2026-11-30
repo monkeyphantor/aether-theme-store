@@ -1,0 +1,30 @@
+name: Submit a Community Theme
+description: Propose a new color palette for the Aether Administration Theme Store
+title: "[Theme]: "
+labels: ["theme-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tip: You can design your theme in **Aether Administration → Theme Studio**, save it, and click **Export JSON** on your custom theme card to copy the exact JSON format!
+  - type: textarea
+    id: theme_json
+    attributes:
+      label: Theme JSON
+      description: Paste the exported JSON from Aether Administration (or fill in the fields below).
+      render: json
+      placeholder: |
+        {
+          "id": "my-theme",
+          "name": "My Theme",
+          "type": "dark",
+          "bg": "#1e1e2e",
+          "card_bg": "#313244",
+          "text": "#cdd6f4",
+          "accent": "#89b4fa",
+          "description": "Short description of your palette.",
+          "author": "Your Name",
+          "tags": ["dark", "minimal"]
+        }
+    validations:
+      required: true

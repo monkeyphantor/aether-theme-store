@@ -1,0 +1,17 @@
+{
+  "id": "paper-ink",
+  "name": "Paper & Ink",
+  "type": "light",
+  "bg": "#fbf9f5",
+  "card_bg": "#f1ece2",
+  "text": "#1f242c",
+  "accent": "#2563eb",
+  "description": "Editorial cotton paper surface with crisp fountain-pen cobalt accents.",
+  "author": "Aether Studio",
+  "source": "GitHub · aether-theme-store",
+  "tags": [
+    "editorial",
+    "reading",
+    "classic"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "cyber-lime",
+  "name": "Cyber Lime",
+  "type": "dark",
+  "bg": "#101412",
+  "card_bg": "#18201c",
+  "text": "#ecf7ef",
+  "accent": "#a3e635",
+  "description": "High-contrast carbon terminal palette with electric acid-lime controls.",
+  "author": "Aether Studio",
+  "source": "GitHub · Online Store",
+  "tags": [
+    "terminal",
+    "green",
+    "neon"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "emerald-canopy",
+  "name": "Emerald Canopy",
+  "type": "dark",
+  "bg": "#0f1c18",
+  "card_bg": "#162923",
+  "text": "#dff5ec",
+  "accent": "#34d399",
+  "description": "Deep rainforest evergreens illuminated by crisp glowing jade highlights.",
+  "author": "Aether Studio",
+  "source": "GitHub · aether-theme-store",
+  "tags": [
+    "forest",
+    "green",
+    "focus"
+  ]
+}

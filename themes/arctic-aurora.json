@@ -1,0 +1,17 @@
+{
+  "id": "arctic-aurora",
+  "name": "Arctic Aurora",
+  "type": "dark",
+  "bg": "#0b1622",
+  "card_bg": "#122335",
+  "text": "#e2f5ff",
+  "accent": "#2dd4bf",
+  "description": "Polar night sky illuminated by luminous northern-lights teal highlights.",
+  "author": "Aether Studio",
+  "source": "GitHub · Online Store",
+  "tags": [
+    "aurora",
+    "teal",
+    "night"
+  ]
+}

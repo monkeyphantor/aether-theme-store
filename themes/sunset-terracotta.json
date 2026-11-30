@@ -1,0 +1,17 @@
+{
+  "id": "sunset-terracotta",
+  "name": "Sunset Terracotta",
+  "type": "light",
+  "bg": "#fbf4ee",
+  "card_bg": "#f2e4d8",
+  "text": "#3a251c",
+  "accent": "#d95d39",
+  "description": "Sun-warmed Mediterranean limestone paired with lively terracotta clay accents.",
+  "author": "Aether Studio",
+  "source": "GitHub · aether-theme-store",
+  "tags": [
+    "warm",
+    "earthy",
+    "orange"
+  ]
+}

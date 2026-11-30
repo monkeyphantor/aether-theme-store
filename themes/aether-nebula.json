@@ -1,0 +1,17 @@
+{
+  "id": "aether-nebula",
+  "name": "Aether Nebula",
+  "type": "dark",
+  "bg": "#111322",
+  "card_bg": "#1a1d34",
+  "text": "#e6ebff",
+  "accent": "#8b5cf6",
+  "description": "Deep cosmic indigo workspace illuminated with luminous ultraviolet accents.",
+  "author": "Aether Studio",
+  "source": "GitHub · aether-theme-store",
+  "tags": [
+    "cosmic",
+    "purple",
+    "high-clarity"
+  ]
+}

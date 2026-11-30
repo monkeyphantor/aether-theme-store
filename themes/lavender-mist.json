@@ -1,0 +1,17 @@
+{
+  "id": "lavender-mist",
+  "name": "Lavender Mist",
+  "type": "light",
+  "bg": "#f6f3fc",
+  "card_bg": "#ebe5f7",
+  "text": "#2e2640",
+  "accent": "#7c3aed",
+  "description": "Airy pastel lilac canvas paired with crisp royal amethyst accents.",
+  "author": "Aether Studio",
+  "source": "GitHub · Online Store",
+  "tags": [
+    "light",
+    "purple",
+    "pastel"
+  ]
+}

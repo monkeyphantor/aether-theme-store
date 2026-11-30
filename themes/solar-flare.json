@@ -1,0 +1,17 @@
+{
+  "id": "solar-flare",
+  "name": "Solar Flare",
+  "type": "dark",
+  "bg": "#181014",
+  "card_bg": "#25171d",
+  "text": "#fdece8",
+  "accent": "#ff6b35",
+  "description": "Volcanic twilight workspace energized by glowing ember-orange accents.",
+  "author": "Aether Studio",
+  "source": "GitHub · Online Store",
+  "tags": [
+    "warm",
+    "orange",
+    "vivid"
+  ]
+}

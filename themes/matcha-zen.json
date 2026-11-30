@@ -1,0 +1,17 @@
+{
+  "id": "matcha-zen",
+  "name": "Matcha Zen",
+  "type": "light",
+  "bg": "#f4f6f0",
+  "card_bg": "#e9eee1",
+  "text": "#2c3629",
+  "accent": "#4d7c4f",
+  "description": "Calm Japanese green-tea parchment tones balanced with organic matcha leaf highlights.",
+  "author": "Aether Studio",
+  "source": "GitHub · aether-theme-store",
+  "tags": [
+    "nature",
+    "minimal",
+    "green"
+  ]
+}

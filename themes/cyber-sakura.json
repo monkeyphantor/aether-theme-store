@@ -1,0 +1,17 @@
+{
+  "id": "cyber-sakura",
+  "name": "Cyber Sakura",
+  "type": "dark",
+  "bg": "#1a1423",
+  "card_bg": "#261d33",
+  "text": "#fae8f3",
+  "accent": "#f472b6",
+  "description": "Midnight twilight plum lit with soft electric cherry-blossom pink highlights.",
+  "author": "Aether Studio",
+  "source": "GitHub · aether-theme-store",
+  "tags": [
+    "neon",
+    "pink",
+    "vivid"
+  ]
+}

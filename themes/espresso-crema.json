@@ -1,0 +1,17 @@
+{
+  "id": "espresso-crema",
+  "name": "Espresso Crema",
+  "type": "dark",
+  "bg": "#1c1715",
+  "card_bg": "#28201d",
+  "text": "#f2e7dc",
+  "accent": "#d99252",
+  "description": "Warm roasted espresso browns with smooth toasted caramel and cream legibility.",
+  "author": "Aether Studio",
+  "source": "GitHub · aether-theme-store",
+  "tags": [
+    "warm",
+    "cozy",
+    "coffee"
+  ]
+}
