@@ -298,14 +298,32 @@ async function verifyTurnstile(token, ip, env) {
     return { ok: true };
 }
 
+function normalizeToken(raw) {
+    return String(raw || '')
+        .trim()
+        .replace(/^["']|["']$/g, '')
+        .replace(/^Bearer\s+/i, '')
+        .replace(/^token\s+/i, '')
+        .trim();
+}
+
+function ghErrorDetail(res) {
+    const status = res && res.status ? `HTTP ${res.status}` : 'unknown status';
+    const msg = res && res.data && typeof res.data.message === 'string'
+        ? res.data.message.slice(0, 140)
+        : '';
+    return msg ? ` (GitHub ${status}: ${msg})` : ` (GitHub ${status})`;
+}
+
 async function ghApi(path, env, options = {}) {
-    const owner = env.GITHUB_OWNER || 'monkeyphantor';
-    const repo = env.GITHUB_REPO || 'aether-theme-store';
+    const owner = String(env.GITHUB_OWNER || 'monkeyphantor').trim();
+    const repo = String(env.GITHUB_REPO || 'aether-theme-store').trim();
+    const token = normalizeToken(env.GITHUB_TOKEN);
     const url = `https://api.github.com/repos/${owner}/${repo}${path}`;
     const res = await fetch(url, {
         ...options,
         headers: {
-            'Authorization': `Bearer ${env.GITHUB_TOKEN}`,
+            'Authorization': `Bearer ${token}`,
             'Accept': 'application/vnd.github+json',
             'User-Agent': 'aether-theme-submit-worker/1.0',
             'X-GitHub-Api-Version': '2022-11-28',
@@ -409,7 +427,7 @@ export default {
         // Check open PR queue cap + duplicate pending submission
         const openPrs = await ghApi(`/pulls?state=open&per_page=${Math.min(maxOpenPrs + 5, 100)}`, env);
         if (!openPrs.ok || !Array.isArray(openPrs.data)) {
-            return jsonResponse({ ok: false, error: 'Could not verify submission queue.' }, 502, env, origin);
+            return jsonResponse({ ok: false, error: `Could not verify submission queue${ghErrorDetail(openPrs)}.` }, 502, env, origin);
         }
         if (openPrs.data.length >= maxOpenPrs) {
             return jsonResponse(
@@ -467,7 +485,7 @@ export default {
         // Create branch -> commit themes/<id>.json -> open moderated Pull Request
         const refRes = await ghApi(`/git/ref/heads/${baseBranch}`, env);
         if (!refRes.ok || !refRes.data?.object?.sha) {
-            return jsonResponse({ ok: false, error: 'Could not read base branch SHA.' }, 502, env, origin);
+            return jsonResponse({ ok: false, error: `Could not read base branch SHA${ghErrorDetail(refRes)}.` }, 502, env, origin);
         }
         const baseSha = refRes.data.object.sha;
         const branchName = `submission/${theme.id}-${Date.now().toString(36)}`;
@@ -480,7 +498,7 @@ export default {
             }),
         });
         if (!createRef.ok) {
-            return jsonResponse({ ok: false, error: 'Could not create submission branch.' }, 502, env, origin);
+            return jsonResponse({ ok: false, error: `Could not create submission branch${ghErrorDetail(createRef)}.` }, 502, env, origin);
         }
 
         const fileContent = JSON.stringify(theme, null, 2) + '\n';
@@ -493,7 +511,7 @@ export default {
             }),
         });
         if (!commitFile.ok) {
-            return jsonResponse({ ok: false, error: 'Could not commit theme file to branch.' }, 502, env, origin);
+            return jsonResponse({ ok: false, error: `Could not commit theme file to branch${ghErrorDetail(commitFile)}.` }, 502, env, origin);
         }
 
         const prRes = await ghApi('/pulls', env, {
@@ -506,7 +524,7 @@ export default {
             }),
         });
         if (!prRes.ok || !prRes.data?.html_url) {
-            return jsonResponse({ ok: false, error: 'Could not open Pull Request.' }, 502, env, origin);
+            return jsonResponse({ ok: false, error: `Could not open Pull Request${ghErrorDetail(prRes)}.` }, 502, env, origin);
         }
 
         return jsonResponse(
