@@ -1,0 +1,15 @@
+{
+  "id": "mark12-copy",
+  "name": "Mark12 (Copy)",
+  "type": "light",
+  "bg": "#eceff3",
+  "card_bg": "#e4e6e7",
+  "text": "#5e5e7d",
+  "accent": "#4656ce",
+  "description": "Ready for Lift-Off!",
+  "author": "Du",
+  "tags": [
+    "light",
+    "custom"
+  ]
+}
